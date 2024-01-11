@@ -31,12 +31,12 @@ They are:
 ### Using the Unix Environment
 For this semester, we will be coding with Java 17 and vim, in a unix environment. For the labs, you will be coding in special SOC servers with everything pre-installed. For your personal practice at home, however, we recommend using the following tutorial to set up your development environment.
 
-- [Setting Up Unix for Java Environment](https://github.com/nus-cs2030/2324-s1/wiki/Setting-up-Unix-for-Java-Development)
+- [Setting Up Unix for Java Environment](https://github.com/nus-cs2030/2324-s2/wiki/Setting-up-Unix-for-Java-Development)
 
 ### Setting up Vim and CheckStyle
-In CS2030, we are training you to be professional software programmers, which often includes following a specific coding style as dictated by the company that hires you. The CS2030 style guide is available at [our Java Style Guide wiki page](https://github.com/nus-cs2030/2324-s1/wiki/Java-Style-Guide), but since we are programmers, why not automate everything to save you time down the line? We will configure a `.vimrc` in `vim` to follow some of these guidelines, and Checkstyle allows you to more proactively follow these guidelines.
+In CS2030, we are training you to be professional software programmers, which often includes following a specific coding style as dictated by the company that hires you. The CS2030 style guide is available at [our Java Style Guide wiki page](https://github.com/nus-cs2030/2324-s2/wiki/Java-Style-Guide), but since we are programmers, why not automate everything to save you time down the line? We will configure a `.vimrc` in `vim` to follow some of these guidelines, and Checkstyle allows you to more proactively follow these guidelines.
 
-- [Setting Up Vim and CheckStyle](https://github.com/nus-cs2030/2324-s1/wiki/Setting-Up-CheckStyle)
+- [Setting Up Vim and CheckStyle](https://github.com/nus-cs2030/2324-s2/wiki/Setting-Up-CheckStyle)
 
 ### Using the JDB Debugger
 Learning to program in a language is not just about knowing the syntax. You will also have to learn about how to debug your programs (because no matter how good you are, you will have bugs in your programs). While the compiler can catch compile errors for you, bugs that can pass compilation checks and run are more insidious.
