@@ -38,7 +38,7 @@ In CS2030, we are training you to be professional software programmers, which of
 
 - [Setting Up Vim and CheckStyle](https://github.com/nus-cs2030/2324-s2/wiki/Setting-Up-CheckStyle)
 
-### Using the JDB Debugger
+### Using the JDB Debugger (Optional)
 Learning to program in a language is not just about knowing the syntax. You will also have to learn about how to debug your programs (because no matter how good you are, you will have bugs in your programs). While the compiler can catch compile errors for you, bugs that can pass compilation checks and run are more insidious.
 
 JDB is the debugging tool for java programs. You should learn how to use it to effectively do the following:
