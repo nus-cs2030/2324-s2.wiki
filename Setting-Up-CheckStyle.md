@@ -1,17 +1,8 @@
 # Setting up Vim and Checkstyle
 
-After setting up your Unix environment, open up your environment by keying in ``msys`` into the command line, followed by ``explorer.exe .`` in the following window. (Note the '.')
-```
-msys
-```
-
-
-Type ``explorer.exe .`` in the msys window. (Note the '.')
-
-In msys window:
-```
-explorer.exe .
-```
+You will first need to open a File Explorer Window in msys (if you
+are using Windows), or a Finder Window in Terminal (if you are using
+MacOS).  Instructions have been provided [here](https://github.com/nus-cs2030/2324-s2/wiki/Setting-up-Unix-for-Java-Development).
 
 This should open up the relevant folder. 
 
