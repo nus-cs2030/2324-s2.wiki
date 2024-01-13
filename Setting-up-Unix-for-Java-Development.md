@@ -68,7 +68,7 @@ cd Users
 mklink /j myalias "User Id With Space"
 ```
 
-You may replace myalias with any name that does not contain spaces.
+You may replace `myalias` with any name that does not contain spaces.
 This will become the userid you use to navigate to `msys.bat`.
 
 Once inside the msys window, enter the following command.
