@@ -54,6 +54,23 @@ Alternatively, you may navigate to the folder
 `C\Users\your_userid\scoop\apps\msys\current` and click on
 `msys.bat`.
 
+If you are still not able to successfully execute `msys.bat`, it
+would most likely be due to your current userid containing spaces.
+You will need to create another userid with no spaces as an "alias" 
+to the current one.  In the search bar, type `cmd`, right click
+the `Command Prompt` app and select `Run as administrator`.
+
+Within the Command Prompt window, type and execute the following commands one after another.
+
+```
+c:
+cd Users
+mklink /j myalias "User Id With Space"
+```
+
+You may replace myalias with any name that does not contain spaces.
+This will become the userid you use to navigate to `msys.bat`.
+
 Once inside the msys window, enter the following command.
 
 ```
