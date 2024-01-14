@@ -64,7 +64,7 @@ Within the Command Prompt window, type and execute the following commands one af
 
 ```
 c:
-cd Users
+cd c:\Users
 mklink /j myalias "User Id With Space"
 ```
 
