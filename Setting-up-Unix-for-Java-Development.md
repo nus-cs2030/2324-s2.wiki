@@ -5,6 +5,10 @@ Depending on whether you are using a Windows or Mac machine, choose ONE of the f
 - [Setup for Windows](#setup-for-windows)
 - [Setup for Mac](#setup-for-mac)
 
+Then test your setup with `jshell`:
+
+- [Test Setup Using JShell](#test-setup-using-jshell)
+
 ## Setup for Windows
 
 ### Step 1: Search Powershell
@@ -140,3 +144,45 @@ open .
 Note the trailing dot at the end.
 This will be useful when you select your program for submission to
 [CodeCrunch](https://codecrunch.comp.nus.edu.sg) later.
+
+## Test Setup Using JShell
+
+In `msys` for Windows, or `Terminal` for MacOS, type `jshell`
+at the Unix prompt (denoted as `$` below):
+
+```
+$ jshell
+|  Welcome to JShell -- Version 17.0.2
+|  For an introduction type: /help intro
+
+jshell>
+```
+Enter `1 + 1` at the `jshell>` prompt.  It should return `2`.
+
+```
+$ jshell
+|  Welcome to JShell -- Version 17.0.2
+|  For an introduction type: /help intro
+
+jshell> 1 + 1
+$1 ==> 2
+
+jshell>
+```
+
+Now type `/exit` to quit `jshell`:
+
+```
+$ jshell
+|  Welcome to JShell -- Version 17.0.2
+|  For an introduction type: /help intro
+
+jshell> 1 + 1
+$1 ==> 2
+
+jshell> /exit
+|  Goodbye
+
+```
+
+Here's a tip: if you are interested in the list of JShell commands, you can type `/help` at the `jshell>` prompt.
