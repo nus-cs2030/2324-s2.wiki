@@ -43,6 +43,12 @@ scoop install git
 scoop install msys
 ```
 
+If msys fails to complete its installation, you may instead try
+
+```PowerShell
+scoop install main/msys
+```
+
 ### Step 4: Install openjdk17
 
 Run the following commands in the PowerShell window one at a time:
