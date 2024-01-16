@@ -1,10 +1,10 @@
-#OOP Principles of Abstraction and Encapsulation
+# OOP Principles of Abstraction and Encapsulation
 
 This lecture focuses on the first two principles of object oriented programming, namely **abstraction** and **encapsulation**.
 Moreover, we shall start introducing the concept of **effect-free programming** using **immutable** objects,
 as well as instilling good coding practices.
 
-##Java: a Statically-Typed Language
+## Java: a Statically-Typed Language
 
 Students who have been programming with Python or Javascript will be facing their first hurdle when crossing over to *strongly-typed*
 languages like C or Java.
