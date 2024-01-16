@@ -5,5 +5,6 @@
 * [Setup vim and checkstyle][checkstyle]
 
 [home]: https://github.com/nus-cs2030/2324-s2/wiki/Home
-[unix]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-Up-CheckStyle
-[checkstyle]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-up-Unix-for-Java-Development
+[unix]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-up-Unix-for-Java-Development
+[checkstyle]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-Up-CheckStyle
+
