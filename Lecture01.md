@@ -1,10 +1,10 @@
-#Lecture #1: OOP Principles of Abstraction and Encapsulation
+#OOP Principles of Abstraction and Encapsulation
 
 ##Synopsis
 
 This lecture focuses on the first two principles of object oriented programming, namely **abstraction** and **encapsulation**.
 Moreover, we shall start introducing the concept of **effect-free programming** using **immutable** objects,
-as well as instilling good coding practices and disciplines.
+as well as instilling good coding practices.
 
 ##Java: a Statically-Typed Language
 
@@ -31,7 +31,7 @@ You will need to consider the following:
 
 - What is the *name* of the function;
 - What should the caller provide as *input (together with the associated types)* to the function;
-- What is the *return value (as well as type of this value)* output from the function
+- What is the *return value (as well as type of this value)* output from the function.
 
 Our very first solution utilizes the *data-process* model to devise a solution where the function is seen as a process that takes in data to perform the desired computation and return the result.
 
@@ -52,7 +52,7 @@ double distanceBetween(Point p, Point q) { ... }
 
 From using the *data-process* model to formulate the solution for distance computation, we moved on to *object-oriented modeling*.
 
-An say that an object is an *abstraction* of closely-related *data* and *behaviour*.
+We say that an object is an *abstraction* of closely-related *data* and *behaviour*.
 
 In terms of *data abstraction*, a `Point` abstracts away the details of how the *x* and *y* values are stored. 
 
@@ -60,8 +60,8 @@ In terms of *behavioural abstraction*, a `Point` abstracts away the details of h
 another point.
 
 > *Q*:
-> Besides `Point` and `Circle`, give another example of an object, together with the abstraction of *data* and *behaviour*.
-> Think of another object with a *has-a relationship* to this first object as the data abstraction and also provide relevant
+> Besides `Point` and `Circle`, give another example of a class, together with the abstractions of *data* and *behaviour*.
+> Think of another class with a *has-a relationship* to this first class as its data abstraction, and provide relevant
 > abstractions of *behaviour*.
 
 ## Abstraction and the Abstraction Barrier
@@ -108,26 +108,25 @@ Point q = p;
 > same *x* and *y* values?
 
 As you shall see, effect-free programming is the over-arching theme of CS2030.
-Our journey towards effect-free programming begins with the definition of *immutable* objects, by making object properties
-`private final`.
+Our journey towards effect-free programming begins with the definition of *immutable* objects, and we achieve this by making object properties `private final`.
 
 > *Q*:
 > In the context of effect-free programming, does it matter if *q* and *p* point to the same point or different points?
 
 ## Top-Down Design vs Bottom-Up Implementation
 
-*Top-down design* involves breaking a large-scale problem into smaller, manageable sub-problems, where in turn the sub-problems
-can break down into smaller sub-problems until we have the smallest constituents.
+*Top-down design* involves breaking a large-scale problem into smaller, manageable sub-problems, which are in turn broken down into yet smaller sub-problems, until we attain the smallest constituents.
 
 *Bottom-up implementation and testing* starts with the smallest constituents, having them individually implemented and tested,
 before going up to the larger problems that depends on the solutions to these constituents.
+This is also known as *incremental* development and testing.
 
 > *Q*:
 > Give an example of an interesting problem with a OOP solution that requires top-down design, and bottom up implementation.
 
 ## Java API:
 
-You have been also exposed to the `sqrt` method of the `Math` class and the `add` method from the `Math` class.
+You have been exposed to the `sqrt` method of the `Math` class and the `add` method from the `Math` class.
 
 > Q:
 > What is the difference between the specifications of the `Math` and `ArrayList`, apart from the different methods?
