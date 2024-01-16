@@ -1,7 +1,5 @@
 #OOP Principles of Abstraction and Encapsulation
 
-##Synopsis
-
 This lecture focuses on the first two principles of object oriented programming, namely **abstraction** and **encapsulation**.
 Moreover, we shall start introducing the concept of **effect-free programming** using **immutable** objects,
 as well as instilling good coding practices.
