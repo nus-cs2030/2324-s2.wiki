@@ -84,7 +84,9 @@ This will become the userid you use to navigate to `msys.bat`.
 Once inside the msys window, enter the following command.
 
 ```
-echo "PATH=/c/Users/your_userid/scoop/apps/openjdk17/current/bin/:\$PATH" >> .profile
+echo "PATH=/c/Users/your_userid/scoop/apps/openjdk17/current/bin/:\$PATH" >> ~/.profile
+
+source ~/.profile
 ```
 
 The above is to ensure that msys points to the correct jdk.

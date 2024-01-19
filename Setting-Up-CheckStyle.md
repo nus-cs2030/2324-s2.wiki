@@ -12,7 +12,7 @@ Get the relevant .vimrc file here: https://github.com/nus-cs2030/2324-s2/blob/ma
 
 ![image](https://github.com/nus-cs2030/2324-s2/assets/16570616/4959710f-a110-465b-a675-6f4718a51864)
 
-Paste the .vimrc file into the folder. 
+Paste the .vimrc file into the folder that you opened above.
 
 **NOTE:** After downloading the file, make sure there is NO .txt extension. (Enable 'file name extensions' on your file explorer to make sure).
 
@@ -50,20 +50,39 @@ Type the following:
 echo $SHELL
 ```
 
-The following outputs correspond to the file you should create:
-* /bin/sh -> .profile
-* /bin/bash -> .bash_profile
-* /bin/zsh -> .zprofile
+One of the following outputs should correspond to the profile you need to create:
 
-Create your (.profile/.bash_profile/.zprofile) file if it doesn't already exist. You can do this by creating a new text file and renaming it accordingly. 
+* for `/bin/sh` your profile is `~/.profile`
+* for `/bin/bash` your profile is `~/.bash_profile`
+* for `/bin/zsh` your profile is `~/.zprofile`
+
+<!--
+Create your profile if it doesn't already exist. You can do this by creating a new text file and renaming it accordingly. 
 **Make sure to remove the .txt extension. (Enable 'file name extensions' on your file explorer to make sure).**
 
 ![image](https://github.com/nus-cs2030/2324-s2/assets/16570616/c71a8cf6-2d3b-4c5e-b297-5aa4cf144ef9)
+-->
+
+The command below creates a profile if it does not exist; if
+it exists then it leaves it untouched.  For example if your profile is
+`~/.profile`, then execute the following:
+
+```
+touch ~/.profile
+```
 
 ### 2. To make checkstyle alias on specific java file only
-Add alias to anywhere in the file and save it
+
+Add alias to the bottom of the profile (assuming its `~/.profile`) and save it
+
 ```
-alias checkstyle="java -jar checkstyle-10.3.3-all.jar -c cs2030_checks.xml"
+echo "alias checkstyle=\"java -jar ~/checkstyle-10.3.3-all.jar -c ~/cs2030_checks.xml\"" >> ~/.profile
+```
+
+Then run the new profile (assuming `~/.profile`) using
+
+```
+source ~/.profile
 ```
 
 ### 3. To run the file in msys:
