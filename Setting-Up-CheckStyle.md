@@ -97,3 +97,35 @@ checkstyle HelloWorld.java
 ```
 
 If you get `Command 'checkstyle' not found, ...`, try restarting your session.
+
+# Testing Vim and Checkstyle
+
+You will now use the `vim` editor to write your first Java program in the `msys` or `Terminal` window.
+
+If you are wondering how to use `vim`, execute the `vimtutor`
+command.
+It will open up a text file in `vim` with instructions on how to use
+`vim`.  
+Follow the instuctions and you will soon be a proficient user of `vim`.
+
+Once you are ready, create your first java program `HelloWorld.java`
+in vim and write the following:
+
+```
+class HelloWorld {
+}
+```
+
+Save the file and exit `vim`.  Then run `checkstyle` on
+`HelloWorld.java` by typing
+
+```
+checkstyle HelloWorld.java
+```
+
+You should get the following output:
+
+```
+Starting audit...
+Audit done.
+```
