@@ -2,6 +2,7 @@
 
 * Notes
     * [Lecture 1][lecture01]
+    * [Lecture 2][lecture02]
 * Setting Up
     * [Setup Unix and Java][unix]
     * [Setup vim and checkstyle][checkstyle]
