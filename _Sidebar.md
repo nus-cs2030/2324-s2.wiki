@@ -9,6 +9,7 @@
 * [About][home]
 
 [lecture01]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture01
+[lecture02]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture02
 [home]: https://github.com/nus-cs2030/2324-s2/wiki/Home
 [unix]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-up-Unix-for-Java-Development
 [checkstyle]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-Up-CheckStyle
