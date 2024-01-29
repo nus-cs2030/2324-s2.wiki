@@ -312,3 +312,8 @@ implementations to allow a list to be sorted based on different orderings.
 Indeed, there is such a `sort` method specified in `List`, and also defined
 in `ImList`.
 
+> *Q4*:
+> Note the use of `compareTo` in the `compare` method of the
+> `LexiComp` class.  By referring to the `String` class in the Java API,
+> what can you find out about the `compareTo` method?
+
