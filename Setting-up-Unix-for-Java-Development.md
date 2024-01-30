@@ -103,9 +103,9 @@ Note the trailing dot at the end.
 This will be useful when you select your program for submission to
 [CodeCrunch](https://codecrunch.comp.nus.edu.sg) later.
 
-## Setup for Windows (through Windows Subsystem for Linux)
+## Alternative Setup for Windows (through Windows Subsystem for Linux)
 
-If you encounter problems with installing through Scoop and mSys, it is possible to set-up a Unix environment through the Windows Subsystem for Linux (WSL) application.
+If you encounter problems with installing through Scoop and mSys, you may try to set-up a Unix environment through the Windows Subsystem for Linux (WSL) application.
 
 ### Step 1: Installing WSL
 
