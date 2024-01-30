@@ -136,7 +136,7 @@ Hence, a `Circle` object can be passed to both the `findVolume`
 method (as a `Shape`), as well as the `move` method (as a Moveable).
 
 > *Q2*:
-> The `moveBy` method specified in `Shape` returns `Movable`, but the
+> The `moveBy` method specified in `Movable` returns `Movable`, but the
 > `moveBy` method defined in `Circle` returns a `Circle`.
 > Is `Circle` abiding by the method specification of `Shape`?
 
