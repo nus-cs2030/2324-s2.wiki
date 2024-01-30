@@ -2,14 +2,15 @@
 
 Depending on whether you are using a Windows or Mac machine, choose ONE of the following set-ups:
 
-- [Setup for Windows](#setup-for-windows)
+- [Setup for Windows (through Scoop & mSys)](#setup-for-windows-through-scoop--msys)
+- [Setup for Windows (through Windows Subsystem for Linux)](#Setup-for-Windows-through-Windows-Subsystem-for-Linux)
 - [Setup for Mac](#setup-for-mac)
 
 Then test your setup with `jshell`:
 
 - [Test Setup Using JShell](#test-setup-using-jshell)
 
-## Setup for Windows
+## Setup for Windows (through Scoop & mSys)
 
 ### Step 1: Search Powershell
 
@@ -101,6 +102,50 @@ explorer.exe .
 Note the trailing dot at the end.
 This will be useful when you select your program for submission to
 [CodeCrunch](https://codecrunch.comp.nus.edu.sg) later.
+
+## Setup for Windows (through Windows Subsystem for Linux)
+
+If you encounter problems with installing through Scoop and mSys, it is possible to set-up a Unix environment through the Windows Subsystem for Linux (WSL) application.
+
+### Step 1: Installing WSL
+
+Open any command-line interface (e.g. `cmd` or `PowerShell`) and enter this following command:
+
+```
+wsl --install
+```
+
+Alternatively, you can download WSL from the Microsoft Store [here](https://www.microsoft.com/store/productId/9P9TQF7MRM4R?ocid=pdpshare)
+
+![image](https://github.com/nus-cs2030/2324-s2/assets/140680858/75ddf519-d3b9-4e65-b0e7-fb483ba03d06)
+
+After WSL has been installed, you will be prompted for a new UNIX username. It is OK if you do not key anything in.
+
+![image](https://github.com/nus-cs2030/2324-s2/assets/140680858/3edb8411-8f11-44f4-990c-5a043f0b85fa)
+
+### Step 2: Installing OpenJDK
+
+After set-up is complete, type in this following command:
+
+```
+sudo apt install openjdk-17-jdk-headless
+```
+
+![image](https://github.com/nus-cs2030/2324-s2/assets/140680858/80cf5a7b-72fc-4667-9701-b878643d5c7f)
+
+Once prompted, type `Y` and it will start installing.
+
+### Step 3: Configuring the default editor on OpenJDK
+
+As the default editor is not installed within WSL, you will encounter problems if you execute `/edit` without changing the default editor.
+
+1: Execute `jshell`.
+
+![image](https://github.com/nus-cs2030/2324-s2/assets/140680858/d78d5828-8fe2-4e1b-8c90-e18613e65817)
+
+2: Enter this command: `\set editor -retain vim`, you can replace vim with any other pre-installed Unix text editors (like emacs)
+
+![image](https://github.com/nus-cs2030/2324-s2/assets/140680858/beb2edb5-c05a-4f32-ae78-552360c4854e)
 
 ## Setup for Mac
 
