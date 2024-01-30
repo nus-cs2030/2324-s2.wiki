@@ -138,7 +138,7 @@ method (as a `Shape`), as well as the `move` method (as a Moveable).
 > *Q2*:
 > The `moveBy` method specified in `Movable` returns `Movable`, but the
 > `moveBy` method defined in `Circle` returns a `Circle`.
-> Is `Circle` abiding by the method specification of `Shape`?
+> Is `Circle` abiding by the method specification of `Movable`?
 
 Although it seems overkill to have two different method
 specifications defined in two separate interfaces, and suggests that one
