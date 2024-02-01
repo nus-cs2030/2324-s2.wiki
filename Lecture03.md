@@ -1,0 +1,480 @@
+# OOP Principle of Inheritance and Substitutability
+
+We conclude the discussion of the four principles of OOP by focusing
+on **inheritance** and the is-a relationship established between the parent (super) and child (sub) classes.
+We also look at the concept of *substitutability* and how valid Java
+programs can be constructed with an awareness of *compile-time type* versus *run-time type*.
+
+## Defining a Sub-class
+
+Suppose we have a `Shape` interface with an implementation class `Circle` that defines the `getArea` method specified in `Shape`.
+Now we would like to implement the `FilledCircle` class, which would
+have the `getArea`, as well as `fillColor` method.
+
+We can define the `FilledCircle` class this way.
+
+```Java
+import java.awt.Color;
+
+class FilledCircle implements Shape {
+    private final double radius;
+    private final Color color;
+
+    FilledCircle(double radius, Color color) {
+        this.radius = radius;
+        this.color = color;
+    }
+
+    double getArea() {
+        return Math.PI * this.radius * this.radius;
+    }
+
+    FilledCircle fillColor(Color color) {
+        return new FilledColor(this.radius, color);
+    }
+
+    public String toString() {
+        return "FilledCircle with radius " + this.radius +
+           " and color " + this.color;
+    }
+}
+```
+However, you will notice that `FilledCircle` will be very similar to
+`Circle` in terms of their implementations because both are circles,
+and as such have the radius properties and exactly the same
+`getArea` method implementations.  Can we avoid duplicating code?
+
+> *DRY Principle*:
+> *Every piece of knowledge must have a single, umambiguous,
+> authoritative representation within a system.*
+
+Adherence to the *DRY* principle implies that there is only one place
+for which to define the `radius` property.  Likewise, the `getArea`
+method should only be defined in one place.
+As such, we make use of inheritance.
+
+```Java
+class Circle implements Shape {
+    private final double radius;
+
+    Circle(double radius) {
+        this.radius = radius;
+    }
+
+    double getArea() {
+        return Math.PI * this.radius * this.radius;
+    }
+
+    public String toString() {
+        return "Circle with radius " + this.radius;
+    }
+}
+
+class FilledCircle extends Circle {
+    private final Color color;
+
+    FilledCircle(Color color) {
+        super(radius);
+        this.color = color;
+    }
+
+    FilledCircle fillColor(Color color) {
+        return new FilledColor(super.radius, color); // kiv for later
+    }
+
+    public String toString() {
+        return "Filled" + super.toString() + " and color " + this.color;
+    }
+}
+```
+
+Notice in the `FilledCircle` class that there is no longer the radius
+property and `getArea` method, as these are inherited from the parent
+`Circle` class.  To refer to the parent's properties, methods and
+constructor, we can use the `super` keyword.
+
+* `super.radius` to refer to the parent's radius
+* `super.toString()` to refer to the parent's toString() method
+* `super(..)` to refer to the parent's constructor
+
+
+## Inheritance and the Is-A Relationship
+
+In the last lecture, we established an the relationships
+`Circle` is-a `Shape`, as well as `Rectangle` is-a `Shape`.
+Now, we can establish the relationship `FilledCircle` is-a `Circle`.
+But unlike the previous examples, both `FilledCircle` and `Circle`
+are classes.
+More importantly, this allows us to call a method defined in the
+parent (say `Circle`) class from its child (say `FilledCircle`)
+class.
+
+```Java
+new FilledCircle(1.0, Color.BLUE).getArea()
+```
+A caveat is that a child class can only extend from **one** parent.
+In Java, multiple inheritance is **not** allowed.
+
+## Method Overriding
+
+A child class can redefine the method that is inherited from its
+parent, effectively *overriding* the parent's implementation.
+A example is the `toString()` method.
+
+In the absence of an overriding method, the `FilledCircle` class
+
+```
+class FilledCircle extends Circle {
+    private final Color color;
+
+    FilledCircle(Color color) {
+        super(radius);
+        this.color = color;
+    }
+
+    FilledCircle fillColor(Color color) {
+        return new FilledColor(super.radius, color); // kiv for later
+    }
+}
+```
+
+simply makes use of the `toString` method that is inherited from
+`Circle`.
+
+```
+jshell> new FilledCircle(1.0, Color.BLUE).toString()
+$.. ==> circle with radius 1.0
+```
+But by including its own definition of `toString()`, 
+
+```Java
+    @Override
+    public String toString() {
+        return "Filled" + super.toString() + " and color " + this.color;
+    }
+
+```
+
+`FilledCircle` class can now return its own string representation
+
+```
+jshell> new FilledCircle(1.0, Color.BLUE).toString()
+$.. ==> circle with radius 1.0 with color java.awt.colo[r=0, g=0, b=255]
+```
+
+Also notice the use of the `Override` annotation?
+This is useful for the compiler to check that you have indeed written
+a method in a class with an intention to override a method in the
+parent.  
+For example, suppose if you spell `toString` as `toStringg`, then the
+compiler checks that there is no `toStringg` method in the parent,
+and flag this as an error.
+
+More interestingly, you will notice that without defining `toString`
+in both the `Circle` and `FilledCircle` classes, you will still be
+able to call the `toString` method.
+This is indicative that there is a "default" implementation that
+comes from some parent class.
+Indeed every class is a sub-class of Java's `Object` class!
+
+## The `protected` Modifier
+
+In order for a parent class to give access to it's properties or
+methods (including constructors) to its child classes, they have to
+be defined with the `protected` modifier.
+
+As an example, if we were to create a `fillColor` method in the
+`FilledCircle` class as follows:
+
+```Java
+FilledCircle fillColor(Color color) {
+    return new FilledCircle(super.radius, color);
+}
+```
+
+then it necessitates the the `radius` property in `Circle` class be
+declared as:
+
+```Java
+protected final double radius;
+```
+Alternatively, to keep radius encapsulated, even from the sub-class,
+we can delegate the setting of the radius to the `Circle` class.
+
+```Java
+class Circle {
+    private final double radius;
+
+    Circle(double radius) {
+        this.radius = radius;
+    }
+
+    protected Circle(Circle circle) {
+        this.radius = circle.radius; // or this(circle.radius);
+    }
+    ...
+}
+
+class FilledCircle {
+    private final Color color;
+
+    private FilledCircle(Circle circle, Color color) {
+        super(circle);
+        this.color = color;
+    }
+
+    FilledCircle fillColor(Color color) {
+        return new FilledCircle(this, color);
+    }
+    ...
+}
+```
+
+Notice here that `fillColor` calls a private constructor of
+`FilledCircle`, passes `this` to the constructor (valid since
+`FilledCircle` is a `Circle`), which in turn calls the protected
+`Circle` constructor to assign the radius.
+
+## Substitutability
+
+Consider the following mixed-typed assignment
+
+$$ var_T = expression_S $$
+
+The above is only valid if $S$ is-a $T$, and we say that $S$ is
+*substitutable* for $T$.
+We have seen two instances where this can happen:
+
+* `Shape shape = new Circle(1.0);`
+* `Circle circle = new FilledCircle(1.0, Color.BLUE)`
+
+In particular, for the second case, since `circle` can be assigned to
+either a `Circle` object or a `FilledCircle` object, the expression
+`circle.getArea` will always be valid, but not `circle.fillColor`.
+
+## Compile-Time verses Run-Time Type
+
+Notice in the above section that our focus is on whether expressions
+or statements are valid, and not about the result that they produce.
+Indeed, for a strongly-type language like Java, it is important that
+we consider whether a program is compilable first, before we look at
+the behaviour by running the compiled program.
+
+Consider the following assignment:
+
+```Java
+Circle circle = new FilledCircle(1.0, Color.BLUE)
+```
+
+The variable `circle` has a **compile-time** type of `Circle` (the
+declared type of the variable that the compiler checks during
+compilation), but a
+runtime type of `FilledCircle` (the type of the actual object when
+the program runs).
+
+Using the compile-time type restricts the statements or expressions
+that we can write.  For example, `circle.getArea()` is valid,
+`circle.toString()` is valid, but `circle.fillColor(Color.BLUE)` is not.
+
+Having compiled the program, the behaviour of the program is then
+depicted by the runtime type.  For example, `circle.toString()` will
+behave differently whether `circle` is assigned to a `Circle` or a
+`FilledCircle` object.
+
+```
+jshell> Circle circle = new Circle(1.0)
+circle ==> circle with area 3.14
+
+jshell> circle.toString()
+$.. ==> "circle with area 3.14"
+
+jshell> circle = new FilledCircle(1.0, Color.BLUE)
+circle ==> Filled circle with area 3.14 and color java.awt.Color[r=0,g=0,b=255]
+
+jshell> circle.toString()
+$.. ==> "Filled circle with area 3.14 and color java.awt.Color[r=0,g=0,b=255]"
+```
+
+Notice that the difference in behaviour is a choice between which of the
+overridden methods is actually being executed when the program runs.
+
+Another way to look at compile-time versus run-time type is in the
+context of parameter passing.
+Suppose we have a method `foo` with a parameter of type
+`Cricle` and returns a `String`
+
+```Java
+String foo(Circle circle) {
+    double area = circle.getArea();
+    return circle.toString();
+}
+```
+
+Within the method, we *can call* the `getArea()` method of `circle`, we *can call* the `toString` method of `circle`, but we *cannot call* `fillColor` method of `circle`.  
+This is apparent because, during compilation, we do not know what is the actual object that will be passed as an argument when the `foo` method is called.
+Moreover, the actual `String` that is returned depends on the runtime
+type of `circle` (`Circle` or `FilledCircle`) when the `foo` method is being activated during
+program run.
+
+```
+jshell> foo(new Circle(1.0))
+$.. ==> "circle with area 3.14"
+
+jshell> foo(new FilledCircle(1.0, Color.BLUE))
+$.. ==> "Filled circle with area 3.14 and color java.awt.Color[r=0,g=0,b=255]"
+```
+
+## Method Overloading
+
+In contrast to *method overriding* where methods of the same name with the same method signature (number, type and order of parameters) to be defined across parent/child classes, method overloading allows method of the same name, but different method signatures to be defined.
+
+The example we use is `toString()` and `toString(String prompt)`.
+These two methods can co-exist since calling `circle.toString()` or
+`circle.toString("abc")` can distinguish between them.
+Contrast this to `toString(String s1)` and `toString(String s2)`;
+if the method call is `circle.toString("abc")`, whic method will be
+invoked?
+
+Overloading is very common in contructors.
+For example, in our `Circle` class
+
+```Java
+class Circle {
+    private final double radius;
+
+    Circle(double radius) {
+        this.radius = radius;
+    }
+
+    protected Circle(Circle circle) {
+        this(circle.radius);
+    }
+    ...
+}
+
+```
+
+There are two overloaded contructors; calling `new Circle(1.0)` and
+`Circle(new Circle(1.0))` can distinguish between them.
+More interestingly, one constructor actually uses the other one by
+calling `this(circle.radius)`.
+
+And finally to put everything into perspective,
+during compilation, Java employs *static binding* to resolve the
+methods to be called.  This also includes overloaded methods.
+Once a specific method call (with specific method signature) is decided based on the compile-time
+type, during runtime Java makes use of *dynamic* binding to resolve
+among the *overriding* methods with that particular method signature.
+
+## An Exercise on Object Equality
+
+Let us create a class `A` with a property `x`.
+
+```
+jshell> class A {
+   ...>     private final int x;
+   ...>     A(int x) {
+   ...>         this.x = x;
+   ...>     }
+   ...> }
+|  created class A
+```
+
+We can test the equality of two objects using `==` which returns `false`.
+
+```
+jshell> new A(1) == new A(1)
+$5 ==> false
+```
+
+The reason that it is `false` is because two different objects are created despite that they have the same content.
+We can also make use of the `equals` method
+
+```
+jshell> new A(1).equals(new A(1))
+$6 ==> false
+```
+
+which also returns `false`.
+Despite that `equals` is not defined in `A`, since `A` is a sub-class of `Object`, it makes use of the `equals` method defined in the `Object` class, the behaviour which is similar to `==`.
+
+Now how do we test for object equality by comparing its contents?
+We first try defining an overloaded `equals` method.
+
+```
+jshell> class A {
+   ...>     private final int x;
+   ...>     A(int x) {
+   ...>         this.x = x;
+   ...>     }
+   ...>     boolean equals(A a) {
+   ...>         return this.x == a.x;
+   ...>     }
+   ...> }
+|  replaced class A
+```
+
+By overloading, it means that we can invoke two different `equals` methods: one that takes in a `A` and one that takes in an `Object`.
+
+```
+jshell> new A(1).equals(new A(1)) // calls equals(A)
+$.. ==> true
+
+jshell> new A(1).equals(1) // calls equals(Object)
+$.. ==> false
+```
+By passing an `A` object into `equals`, we call the `equals` method defined in class `A`.
+Note that although `equals(Object)` defined in `Object` class can also take in `A`, Java chooses the most specific method.
+And by passing an integer into `equals`, the `equals` method in `Object` class will be called.
+
+Now consider the following:
+
+```
+jshell> Object obj = new A(1)
+obj ==> A@b1bc7ed
+
+jshell> obj.equals(new A(1))
+$.. ==> false
+```
+
+During compilation, `obj` is of type `Object`.  And there is only one `equals` method defined in class `Object`, and it is the method that will be called.
+When the program runs, since the method has already been chosen during compile time, it is the one that is executed.  Hence it returns `false`.
+In order to return `true`, we need to make use of the runtime of `obj` which is `A`.
+Now having committed to calling `equals(Object)`, during program run, the same method must be defined in `A` class so as to override it.
+Hence we need to define `equals` method as an overriding method instead.
+
+```
+jshell> class A {
+   ...>     private final int x;
+   ...>     A(int x) {
+   ...>         this.x = x;
+   ...>     }
+   ...>     public boolean equals(Object obj) {
+   ...>         if (this == obj) {
+   ...>             return true;
+   ...>         }
+   ...>         if (obj instanceof A a) {
+   ...>             return this.x == a.x;
+   ...>         }
+   ...>         return false;
+   ...>     }
+   ...> }
+|  replaced class A
+
+jshell> Object obj = new A(1)
+obj ==> A@70177ecd
+
+jshell> obj.equals(new A(1))
+$.. ==> true
+````
+
+Notice that the outcome is now `true` since the runtime type of `obj` is `A` and the overriding method in class `A` is invoked when the program runs.
+
+Before we end, a short note on the `instanceof` method.
+This operator allows us to check the type of an object.
+It is very useful in the overriding `equals` method because it allows us to check if the argument is of the same type before we proceed to check the internals (in our case the `x` property).
+However do not indiscriminately use `instanceof` to check types to decide if say, a `shape` variable of type `Shape` is actually a `Circle` or a `Rectangle`.  We should let polymorphism, i.e. `shape` should behave like a circle if it is assigned to a `Circle`, or behave like a rectangle if it is assigned to a `Rectangle`.
+In general, restrict yourselves to using `instanceof A` only in class `A`.
+
+
+
