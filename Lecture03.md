@@ -8,9 +8,28 @@ programs can be constructed with an awareness of *compile-time type* versus *run
 ## Defining a Sub-class
 
 Suppose we have a `Shape` interface with an implementation class `Circle` that defines the `getArea` method specified in `Shape`.
-Now we would like to implement the `FilledCircle` class, which would
-have the `getArea`, as well as `fillColor` method.
 
+```Java
+class Circle implements Shape {
+    private final double radius;
+
+    Circle(double radius) {
+        this.radius = radius;
+    }
+
+    double getArea() {
+        return Math.PI * this.radius * this.radius;
+    }
+
+    public String toString() {
+        return "Circle with radius " + this.radius;
+    }
+}
+
+```
+
+Now we implement the `FilledCircle` class
+with the `getArea`, as well as `toString` methods.
 We can define the `FilledCircle` class this way.
 
 ```Java
@@ -27,10 +46,6 @@ class FilledCircle implements Shape {
 
     double getArea() {
         return Math.PI * this.radius * this.radius;
-    }
-
-    FilledCircle fillColor(Color color) {
-        return new FilledColor(this.radius, color);
     }
 
     public String toString() {
@@ -54,32 +69,12 @@ method should only be defined in one place.
 As such, we make use of inheritance.
 
 ```Java
-class Circle implements Shape {
-    private final double radius;
-
-    Circle(double radius) {
-        this.radius = radius;
-    }
-
-    double getArea() {
-        return Math.PI * this.radius * this.radius;
-    }
-
-    public String toString() {
-        return "Circle with radius " + this.radius;
-    }
-}
-
 class FilledCircle extends Circle {
     private final Color color;
 
     FilledCircle(Color color) {
         super(radius);
         this.color = color;
-    }
-
-    FilledCircle fillColor(Color color) {
-        return new FilledColor(super.radius, color); // kiv for later
     }
 
     public String toString() {
@@ -100,26 +95,23 @@ constructor, we can use the `super` keyword.
 
 ## Inheritance and the Is-A Relationship
 
-In the last lecture, we established an the relationships
+In the last lecture, we established the relationships
 `Circle` is-a `Shape`, as well as `Rectangle` is-a `Shape`.
 Now, we can establish the relationship `FilledCircle` is-a `Circle`.
 But unlike the previous examples, both `FilledCircle` and `Circle`
 are classes.
 More importantly, this allows us to call a method defined in the
 parent (say `Circle`) class from its child (say `FilledCircle`)
-class.
+class using `new FilledCircle(1.0, Color.BLUE).getArea()`
 
-```Java
-new FilledCircle(1.0, Color.BLUE).getArea()
-```
 A caveat is that a child class can only extend from **one** parent.
 In Java, multiple inheritance is **not** allowed.
 
 ## Method Overriding
 
-A child class can redefine the method that is inherited from its
+A child class can redefine the method that has been inherited from its
 parent, effectively *overriding* the parent's implementation.
-A example is the `toString()` method.
+An example is the `toString()` method.
 
 In the absence of an overriding method, the `FilledCircle` class
 
@@ -131,10 +123,6 @@ class FilledCircle extends Circle {
         super(radius);
         this.color = color;
     }
-
-    FilledCircle fillColor(Color color) {
-        return new FilledColor(super.radius, color); // kiv for later
-    }
 }
 ```
 
@@ -145,12 +133,12 @@ simply makes use of the `toString` method that is inherited from
 jshell> new FilledCircle(1.0, Color.BLUE).toString()
 $.. ==> circle with radius 1.0
 ```
-But by including its own definition of `toString()`, 
+However, by including its own definition of `toString()`, 
 
 ```Java
     @Override
     public String toString() {
-        return "Filled" + super.toString() + " and color " + this.color;
+        return "Filled " + super.toString() + " and color " + this.color;
     }
 
 ```
@@ -159,14 +147,14 @@ But by including its own definition of `toString()`,
 
 ```
 jshell> new FilledCircle(1.0, Color.BLUE).toString()
-$.. ==> circle with radius 1.0 with color java.awt.colo[r=0, g=0, b=255]
+$.. ==> Filled circle with radius 1.0 with color java.awt.colo[r=0, g=0, b=255]
 ```
 
 Also notice the use of the `Override` annotation?
 This is useful for the compiler to check that you have indeed written
 a method in a class with an intention to override a method in the
 parent.  
-For example, suppose if you spell `toString` as `toStringg`, then the
+As an example, if you mis-spell `toString` as `toStringg`, then the
 compiler checks that there is no `toStringg` method in the parent,
 and flag this as an error.
 
@@ -192,14 +180,14 @@ FilledCircle fillColor(Color color) {
 }
 ```
 
-then it necessitates the the `radius` property in `Circle` class be
+then it necessitates that the `radius` property in `Circle` class be
 declared as:
 
 ```Java
 protected final double radius;
 ```
 Alternatively, to keep radius encapsulated, even from the sub-class,
-we can delegate the setting of the radius to the `Circle` class.
+we can delegate the setting of the radius to the `Circle` class in the following way.
 
 ```Java
 class Circle {
@@ -250,11 +238,11 @@ We have seen two instances where this can happen:
 
 In particular, for the second case, since `circle` can be assigned to
 either a `Circle` object or a `FilledCircle` object, the expression
-`circle.getArea` will always be valid, but not `circle.fillColor`.
+`circle.getArea()` will always be valid, but not `circle.fillColor(..)`.
 
 ## Compile-Time verses Run-Time Type
 
-Notice in the above section that our focus is on whether expressions
+Notice in the above section that our focus have been on whether expressions
 or statements are valid, and not about the result that they produce.
 Indeed, for a strongly-type language like Java, it is important that
 we consider whether a program is compilable first, before we look at
@@ -274,10 +262,10 @@ the program runs).
 
 Using the compile-time type restricts the statements or expressions
 that we can write.  For example, `circle.getArea()` is valid,
-`circle.toString()` is valid, but `circle.fillColor(Color.BLUE)` is not.
+`circle.toString()` is valid, but not `circle.fillColor(Color.BLUE)`.
 
 Having compiled the program, the behaviour of the program is then
-depicted by the runtime type.  For example, `circle.toString()` will
+decided by the runtime type.  For example, `circle.toString()` will
 behave differently whether `circle` is assigned to a `Circle` or a
 `FilledCircle` object.
 
@@ -301,20 +289,24 @@ overridden methods is actually being executed when the program runs.
 Another way to look at compile-time versus run-time type is in the
 context of parameter passing.
 Suppose we have a method `foo` with a parameter of type
-`Cricle` and returns a `String`
+`Shape` that returns a `String`.
 
 ```Java
-String foo(Circle circle) {
-    double area = circle.getArea();
-    return circle.toString();
+String foo(Shape shape) {
+    double area = shape.getArea();
+    return shape.toString();
 }
 ```
 
-Within the method, we *can call* the `getArea()` method of `circle`, we *can call* the `toString` method of `circle`, but we *cannot call* `fillColor` method of `circle`.  
-This is apparent because, during compilation, we do not know what is the actual object that will be passed as an argument when the `foo` method is called.
+Within the method, 
+
+* we *can* call the `getArea()` method of `shape` because any implementation class of `Shape` will define the `getArea()` method;
+* we *can* call the `toString` method of `shape`because any implementation class of `Shape` (that is also a sub-class of `Object`) will have the toString() method defined;
+* we *cannot* call `fillColor` method of `shape` because any implementation class of `Shape` need not define the `fillColor` method.
+
+This is particularly apparent now because, during compilation we do not know what is the actual object that will be passed as an argument when the `foo` method is called.
 Moreover, the actual `String` that is returned depends on the runtime
-type of `circle` (`Circle` or `FilledCircle`) when the `foo` method is being activated during
-program run.
+type of `shape` (say `Circle` or `FilledCircle`) when the `foo` method is being activated during program run.
 
 ```
 jshell> foo(new Circle(1.0))
@@ -326,16 +318,16 @@ $.. ==> "Filled circle with area 3.14 and color java.awt.Color[r=0,g=0,b=255]"
 
 ## Method Overloading
 
-In contrast to *method overriding* where methods of the same name with the same method signature (number, type and order of parameters) to be defined across parent/child classes, method overloading allows method of the same name, but different method signatures to be defined.
+In contrast to *method overriding* where methods of the same name with the same method signature (number, type and order of parameters) can be defined across parent/child classes, method overloading allows method of the same name, but different method signatures to be defined.
 
-The example we use is `toString()` and `toString(String prompt)`.
+Consider the methods `toString()` and `toString(String prompt)`.
 These two methods can co-exist since calling `circle.toString()` or
 `circle.toString("abc")` can distinguish between them.
 Contrast this to `toString(String s1)` and `toString(String s2)`;
-if the method call is `circle.toString("abc")`, whic method will be
+if the method call is `circle.toString("abc")`, which method will be
 invoked?
 
-Overloading is very common in contructors.
+Overloading is also very common in contructors.
 For example, in our `Circle` class
 
 ```Java
@@ -356,11 +348,11 @@ class Circle {
 
 There are two overloaded contructors; calling `new Circle(1.0)` and
 `Circle(new Circle(1.0))` can distinguish between them.
-More interestingly, one constructor actually uses the other one by
+More interestingly, one constructor uses the other one by
 calling `this(circle.radius)`.
 
-And finally to put everything into perspective,
-during compilation, Java employs *static binding* to resolve the
+And finally to put everything into perspective.
+During compilation, Java employs *static binding* to resolve the
 methods to be called.  This also includes overloaded methods.
 Once a specific method call (with specific method signature) is decided based on the compile-time
 type, during runtime Java makes use of *dynamic* binding to resolve
@@ -387,7 +379,7 @@ jshell> new A(1) == new A(1)
 $5 ==> false
 ```
 
-The reason that it is `false` is because two different objects are created despite that they have the same content.
+The reason for it to be `false` is because they are two different objects created, despite that they have the same content.
 We can also make use of the `equals` method
 
 ```
@@ -396,10 +388,10 @@ $6 ==> false
 ```
 
 which also returns `false`.
-Despite that `equals` is not defined in `A`, since `A` is a sub-class of `Object`, it makes use of the `equals` method defined in the `Object` class, the behaviour which is similar to `==`.
+Despite that `equals` is not defined in `A`, since `A` is a sub-class of `Object`, it makes use of the `equals` method defined in the `Object` class where the behaviour is similar to `==`.
 
 Now how do we test for object equality by comparing its contents?
-We first try defining an overloaded `equals` method.
+We first try to define an overloaded `equals` method.
 
 ```
 jshell> class A {
@@ -425,7 +417,7 @@ $.. ==> false
 ```
 By passing an `A` object into `equals`, we call the `equals` method defined in class `A`.
 Note that although `equals(Object)` defined in `Object` class can also take in `A`, Java chooses the most specific method.
-And by passing an integer into `equals`, the `equals` method in `Object` class will be called.
+By passing an integer into `equals`, the `equals` method in `Object` class will be called.
 
 Now consider the following:
 
@@ -437,10 +429,10 @@ jshell> obj.equals(new A(1))
 $.. ==> false
 ```
 
-During compilation, `obj` is of type `Object`.  And there is only one `equals` method defined in class `Object`, and it is the method that will be called.
+During compilation, `obj` is of type `Object`.  There is only one `equals` method defined in class `Object`, and it is the method that will be called.
 When the program runs, since the method has already been chosen during compile time, it is the one that is executed.  Hence it returns `false`.
-In order to return `true`, we need to make use of the runtime of `obj` which is `A`.
-Now having committed to calling `equals(Object)`, during program run, the same method must be defined in `A` class so as to override it.
+In order to return `true`, we need to make use of the runtime type of `obj` which is `A`.
+Now having committed to calling `equals(Object)`, during program run, the same method must be defined in class `A` so as to override it.
 Hence we need to define `equals` method as an overriding method instead.
 
 ```
@@ -472,8 +464,8 @@ Notice that the outcome is now `true` since the runtime type of `obj` is `A` and
 
 Before we end, a short note on the `instanceof` method.
 This operator allows us to check the type of an object.
-It is very useful in the overriding `equals` method because it allows us to check if the argument is of the same type before we proceed to check the internals (in our case the `x` property).
-However do not indiscriminately use `instanceof` to check types to decide if say, a `shape` variable of type `Shape` is actually a `Circle` or a `Rectangle`.  We should let polymorphism, i.e. `shape` should behave like a circle if it is assigned to a `Circle`, or behave like a rectangle if it is assigned to a `Rectangle`.
+It is very useful in the overriding `equals` method because it allows us to check if the argument is of the same type, before we proceed to check the internals (in our case the `x` property).
+However, do not indiscriminately use `instanceof` to check types to decide if say, a `shape` variable of type `Shape` is actually a `Circle` or a `Rectangle`.  We should let polymorphism take effect, and have `shape` behave like a circle if it is assigned to a `Circle`, or behave like a rectangle if it is assigned to a `Rectangle`.
 In general, restrict yourselves to using `instanceof A` only in class `A`.
 
 
