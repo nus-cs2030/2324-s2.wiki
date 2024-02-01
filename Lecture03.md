@@ -60,7 +60,7 @@ and as such have the radius properties and exactly the same
 `getArea` method implementations.  Can we avoid duplicating code?
 
 > *DRY Principle*:
-> *Every piece of knowledge must have a single, umambiguous,
+> *Every piece of knowledge must have a single, unambiguous,
 > authoritative representation within a system.*
 
 Adherence to the *DRY* principle implies that there is only one place
@@ -327,7 +327,7 @@ Contrast this to `toString(String s1)` and `toString(String s2)`;
 if the method call is `circle.toString("abc")`, which method will be
 invoked?
 
-Overloading is also very common in contructors.
+Overloading is also very common in constructors.
 For example, in our `Circle` class
 
 ```Java
@@ -346,7 +346,7 @@ class Circle {
 
 ```
 
-There are two overloaded contructors; calling `new Circle(1.0)` and
+There are two overloaded constructors; calling `new Circle(1.0)` and
 `Circle(new Circle(1.0))` can distinguish between them.
 More interestingly, one constructor uses the other one by
 calling `this(circle.radius)`.
@@ -469,4 +469,72 @@ However, do not indiscriminately use `instanceof` to check types to decide if sa
 In general, restrict yourselves to using `instanceof A` only in class `A`.
 
 
+## Abstract Class
+
+Till now, we have relied on two design constructs when modeling the OOP solution for a given problem, namely class (or to be more specific *concrete* class) and interface.
+While concrete classes have properties declared and methods defined,
+interfaces have no properties and only method specifications.
+There will come a time where we need to strike a middle ground.
+An example is given below:
+
+```Java
+import java.awt.Color;
+
+interface Shape {
+    public double getArea();
+}
+
+abstract class FillableShape {
+    private final Color color;
+
+    FillableShape(Color color) {
+        this.color = color;
+    }
+
+    public String toString() {
+        return "color=" + this.color;
+    }
+}
+
+class FilledCircle extends FillableShape {
+    private final double radius;
+
+    FilledCircle(double radius, Color color) {
+        super(color);
+        this.radius = radius;
+    }
+
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+
+    public String toString() {
+        return "filled circle: radius=" + this.radius + ";" +
+            super.toString();
+    }
+}
+```
+
+In this example, `FillableShape` implements the `Shape` interface,
+which implies that the method `getArea` could be defined in the
+`FillableShape`.  However, since we do not know the definitive shape, the
+`getArea` method specification is *inherited* from the `Shape`
+interface.  This is fine because, just like `Shape`, we cannot
+instantiate a `FillableShape`.
+Despite this, `FillableShape` has the property `color` declared, and
+indeed also contains a constructor to create a `FillableShape`.
+However, this constructor cannot be called directly.
+
+To make use of `FillableShape`, we require a sub-class to complete
+the creation of the object.  This is done via the `FilledCircle` class that inherits from `FillableShape`.
+Specifically, `FilledCircle` defines the `getArea` method using it's
+`radius` property, and also completes the construction of a
+`FilledCircle` object, by first calling the `FillableShape` constructor to
+construct the "core" of the object, and then complete the
+construction of the object with the rest of the instructions in the `FillableShape` constructor.
+
+```
+jshell> new FilledCircle(1.0, Color.BLUE)
+$.. ==> filled circle: radius=1.0;color=java.awt.Color[r=0,g=0,b=255]
+```
 
