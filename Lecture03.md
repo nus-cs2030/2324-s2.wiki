@@ -92,6 +92,8 @@ constructor, we can use the `super` keyword.
 * `super.toString()` to refer to the parent's toString() method
 * `super(..)` to refer to the parent's constructor
 
+Note that unlike `this`, `super` cannot be assigned to a variable,
+passed to a method or returned from a method.
 
 ## Inheritance and the Is-A Relationship
 
@@ -106,6 +108,10 @@ class using `new FilledCircle(1.0, Color.BLUE).getArea()`
 
 A caveat is that a child class can only extend from **one** parent.
 In Java, multiple inheritance is **not** allowed.
+
+> *Q1*:
+> Why does Java *not* allow multiple inheritance?
+> Think of a situation where an ambiguity arises.
 
 ## Method Overriding
 
@@ -165,6 +171,7 @@ This is indicative that there is a "default" implementation that
 comes from some parent class.
 Indeed every class is a sub-class of Java's `Object` class!
 
+
 ## The `protected` Modifier
 
 In order for a parent class to give access to it's properties or
@@ -222,6 +229,28 @@ Notice here that `fillColor` calls a private constructor of
 `FilledCircle`, passes `this` to the constructor (valid since
 `FilledCircle` is a `Circle`), which in turn calls the protected
 `Circle` constructor to assign the radius.
+
+> *Q2*:
+> Suppose that we want to duplicate `Circle` and `FilledCircle`
+> objects.  The following `duplicate()` method is already defined in the
+> `Circle` class that returns a copy of itself:
+> 
+> ```Java
+> Circle duplicate() {
+>     return new Circle(this);
+> }
+> ```
+>
+> Is the following `duplicate()` method in `FilledCircle` class
+> overriding? Note the different return type.
+> ```
+> FilledCircle duplicate() {
+>     return new FilledCircle(this, this.color);
+> }
+> ```
+> Now, change the name of the method from `duplicate` to
+> `clone`.  Observe what happens.  How do you properly define the
+> `clone()` methods in `Circle` and `FilledCircle`?
 
 ## Substitutability
 
@@ -524,8 +553,16 @@ instantiate a `FillableShape`.
 Despite this, `FillableShape` has the property `color` declared, and
 indeed also contains a constructor to create a `FillableShape`.
 However, this constructor cannot be called directly.
+As an aside, one can also define a method specification in the
+abstract class.  For example, if `FillableShape` does not implement
+`Shape`, then it needs to specify `getArea` by including the
+following:
 
-To make use of `FillableShape`, we require a sub-class to complete
+```Java
+abstract double getArea();
+```
+
+Now to make use of `FillableShape`, we require a sub-class to complete
 the creation of the object.  This is done via the `FilledCircle` class that inherits from `FillableShape`.
 Specifically, `FilledCircle` defines the `getArea` method using it's
 `radius` property, and also completes the construction of a
