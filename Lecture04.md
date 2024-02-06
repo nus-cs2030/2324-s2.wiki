@@ -7,7 +7,7 @@ In order to support *substitutability* in generics, we look at the concept
 of data flow, and how we can support appropriate substitutions by using
 bounded wildcards.
 
-## Java's Mutable ArrayList
+## Java's Mutable `ArrayList`
 
 Let us begin our discussion with Java's `ArrayList`, a data structure
 that we have already started using.
@@ -29,13 +29,13 @@ public class ArrayList<E> ... {
 Whenever we declare say,
 `ArrayList<String>`, the generic type `E` is type parameterized to the `String` type.
 
-Declaring `ArrayList` this way makes it a *polymorphic* data structure,
-in contrast to writing individual monomorphic class such as
-`ArrayListShape` and `ArrayListString` classes, which have almost the same functionality apart from the type of the element it stores.
-Indeed, `ArrayList<E>` behaves differently depending on the type
-parameterization.  We also call this *parametric polymorphism*.
+Declaring `ArrayList` this way makes it a *polymorphic* data structure.
+This is in contrast to writing individual monomorphic classes such as
+`ArrayListShape` and `ArrayListString`, which have almost the same functionality apart from the type of the element they store.
+We also call this *parametric polymorphism* since `ArrayList` handles list
+operations that involve different types based on the actual type parameterization.
 
-In the following, we show how an `ArrayList<String>` can be created as an empty list, as well as from a given list of elements.
+In the following, we show how an `ArrayList<String>` can be created as an empty list, as well as from a given list of `String` elements.
 
 
 <!--
@@ -70,7 +70,7 @@ for all types bound to `E`, `ArrayList<E> add(E) => boolean`
 `add` is a dynamic (or dynamically dispatched) method and Java uses
 it to decide at runtime the method implementation to call based on
 the type of the object (or the type of the `this` parameter).
-In our example, if `E` is bound to `String`, then the method to call is based on the the type of the `this` parameter (`ArrayList<String>`), with the method taking in a `String` and returning a `boolean`.
+In our example, if `E` is bound to `String`, then the method to call is based on the the type of the `this` parameter (`ArrayList<String>`) with the method taking in a `String` and returning a `boolean`.
 
 A formal specification of a dynamic method is given by
 
@@ -78,11 +78,10 @@ A formal specification of a dynamic method is given by
 dynamic method :: this_type(input_type) => boolean
 ```
 
-## Creating ImList via Delegation
+## Defining `ImList` via Delegation
 
 Let us now try understand the implementation of `ImList` which has
 been provided to you since the first lecture.
-
 Here is a monomorphic (non-generic or non-polymorphic) `ImListString` that only stores `String`
 elements.
 
@@ -105,8 +104,8 @@ class ImListString {
 }
 ```
 
-Clearly, writing another monomorphic `ImListInteger` class would entail duplicating the entire `ImListString` class with `String` type changed to `Integer`.
-Notice that we cannot declare `elems` as `List<int>` using the primitive type `int`.  Only object (or class) types can be used for type parameterization.
+Clearly, writing another monomorphic `ImListInteger` class would entail duplicating the entire `ImListString` class with only the `String` type changed to `Integer`.
+We cannot declare `elems` as `List<int>` using the primitive type `int` as only object (or class) types can be used for type parameterization.
 As such rather than `int`, we use the *wrapper type* `Integer` which
 is an object type that wraps an integer value.
 The following illustrates how we could have wrapped an integer value
@@ -121,7 +120,7 @@ jshell> int j = i.intValue()
 j ==> 1
 ```
 
-It has to be noted that explicitly wrapping primitive values with its
+Having to explicitly wrapping primitive values with its
 wrapper type, and calling a method to extract the value is extremely
 cumbersome.  Hence, Java provides auto-boxing and auto-unboxing to
 simplify the process.
@@ -144,8 +143,8 @@ Use wrapper class with autoboxing (new Integer) and auto-unboxing
 (intValue).
 -->
 
-Now we are ready to modify our `ImListString` to a generic class as
-follows.  Note that we also include the `add` method that takes in an element of type `E`, and a `get` method that returns a value of type `E`.
+Now we are ready to modify our `ImListString` to a generic class.
+We also include the `add` method that takes in an element of type `E`, and a `get` method that returns a value of type `E`.
 
 ```Java
 class ImList<E> { // declare generic type E
@@ -190,7 +189,7 @@ ints ==> [1, 2, 3]
 It is worth nothing that much of the implementations of the `ImList`
 is *delegated* to an internal `ArrayList` that is encapsulated from the
 client.  The only additional responsibility of `ImList` is to make
-sure that all modifications to the list is actually done on a new
+sure that all modifications to the list is actually applied on a new
 `ImList` and returned.
 
 
@@ -214,7 +213,7 @@ Now is more about discipline.
 
 ## Generic Method
 
-Notice that in order to invoke the `add` method of generic class `ImList<E>`, the generic type `E` must be type parameterized during the creation of say, `ImList<Integer>`.
+In order to invoke the `add` method of generic class `ImList<E>`, the generic type `E` must be type parameterized during the creation of say, `ImList<Integer>`.
 
 ```
 jshell> ImList<Integer> ints = new ImList<Integer>()
@@ -223,24 +222,9 @@ ints ==> []
 jshell> ints.add(1)
 ints ==> [1]
 ```
-
-<!--
-Specifically, `add` is a dynamic method (or dynamically dispatched
-method) which means that the `add` method to add an `Integer` is
-only resolved at run time when the actual `ImList<Integer>` object
-is assigned to `ints`.
-
-In general, a dynamic method is resolved during runtime based on
-its runtime type (this_type), input argument types and return type.
-
-```
-dynamic method :: this_type(input_type) => boolean`
-```
--->
-
 In contrast, a *generic method* can be invoked without the need to first create an object.  This implies that type parameterization cannot happen during object creation.
 So when does type parameterization take place?
-Consider the following `of` method that is declared statically (i.e. not invoked via any object) instead.
+Consider the following `of` method that is declared statically, i.e. not invoked via any object.
 
 ```
 jshell> <T> String of(T t) {
@@ -255,13 +239,13 @@ jshell> of(1.0)
 $.. ==> "1.0"
 ```
 
-Here, `of` is a *static (or statically dispatched) method* which is resolved during compile time depending on whether `of(1)` or `of(1.0)` is called.
+Here, the `of` method is a *static (or statically dispatched) method* which is resolved during compile time depending on whether `of(1)` or `of(1.0)` is called.
 Also notice the need to declare the type parameter 'T' when defining
 the `of` method header.
 
 In general, a static method is resolved during compile time based on
 its input argument types and return type.  Note the absence of the
-type of the `this` parameter as compared to the dynamic method.
+type of the `this` parameter as compared to a dynamic method.
 
 ```
 static method :: (input_types) => result_type
@@ -269,7 +253,7 @@ static method :: (input_types) => result_type
 
 Static methods are useful as class factory methods.
 These methods allow the client to create objects without invoking
-the constructor with the `new` keyword.
+the constructor via the `new` keyword.
 
 ```Java
 class ImList<E> {
@@ -294,7 +278,7 @@ class ImList<E> {
 }
 ```
 
-Note that the two generic `of` methods have the following specification:
+The two static generic methods `of(..)` have the following specification:
 
 * for all types bound to `E`, `of() => ImList<E>`
 * for all types bound to `E`, `of(List<E>) => ImList<E>`
@@ -308,7 +292,7 @@ list ==> [1, 2, 3]
 jshell> ImList.of(list) // ImList<Integer> type-inferred implicitly since list is List<Integer>
 $.. ==> [1, 2, 3]
 
-jshell> ImList.<Integer>of() // ImList<Intege> with explicit type-witness to Integer
+jshell> ImList.<Integer>of() // ImList<Integer> with explicit type-witness to Integer
 $.. ==> []
 ```
 
@@ -326,7 +310,7 @@ parent/child classes, as well as between interfaces and their
 implementation classes.
 Substitutability or more formally Liskov's Substitution
 Principle (LSP) is a principle in OOP that states that objects of a
-superclass should be replaceable (or substitutable with) objects of its
+superclass should be replaceable (or substitutable) with objects of its
 subclasses *without affecting the correctness of the program*.
 
 Consider the following familiar example
@@ -341,7 +325,7 @@ The code above is valid because `Circle` is-a `Shape`.
 This is-a relationship can also be expressed as `Circle <: Shape`
 (read as `Circle` *is a* `Shape` or
 `Circle` *is substitutable for* `Shape`).
-Moreover, recall that substitutability also holds during parameter passing (an assignment across methods).
+Moreover, recall that substitutability also holds during parameter passing, which is an assignment across methods.
 
 ```
 void foo(Shape shape) {
@@ -357,11 +341,11 @@ assignment (in this case `circle`) to the LHS variable (in this case
 `shape`).  To support this assignment `Circle <: Shape` must hold.
 Likewise in parameter passing, calling `foo(circle)` also represents data
 flow from the argument (in this case `circle`) to the method parameter (in this
-case `shape`).  Indeed, `Circle <: Shape` supports this assignment, and
-hence LSP is obeyed.
+case `shape`).  
+Indeed, `Circle <: Shape` supports parameter passing while maintaing LSP.
 
-Now in the context of generics, we have already seen that `List<Shape> <:
-ArrayList<Shape>` holds.
+Now in the context of generics, we have already seen that `ArrayList<Shape> <:
+List<Shape>` holds (since `ArrayList <: List`).
 
 ```
 List<Shape> shapes = new ArrayList<Shape>(..)
@@ -375,7 +359,7 @@ ArrayList<Shape> shapes = new ArrayList<Circle>(..)
 
 Java does not allow the above assignment since **generics is
 invariant**.
-However, this does not mean that substitutability does not hold in
+However, this does not mean that substitutability is not applicable
 generics.  The validity of an assignment based on LSP depends on what is done
 *after* the assignment, in particular the direction of the data flow.
 
@@ -396,7 +380,7 @@ was assigned to `ImList<Shape>`. This assignment should also be valid if
 ImList<..> shapes = new ImList<Circle>(...)
 Shape shape = shapes.get(0);
 ```
-Based on LSP, substituting `ImList<Shape>` with `ImList<Circle>` does not affect the correctness of the program since we are getting a circle (which is a shape) from the list and assigning it to the `shape` variable.
+Based on LSP, substituting `ImList<Shape>` with `ImList<Circle>` does not affect the correctness of the program since in the latter, we are getting a circle (which is a shape) from the list and assigning it to the `shape` variable.
 
 Now pay particular attention to the statement 
 
@@ -416,7 +400,7 @@ Shape shape = list.get(0);
 
 There is no guarantee that `shapes` will contain only `Shape` objects and  assignment to the `shape` variable fails.
 
-To support substitutions that the allow the flow of data out of `shapes`, we declare shapes to support any type of `Shape` and its sub-classes:
+To support substitutions that the allow the flow of data out of `shapes`, we declare `shapes` to be an `ImList` of `Shape` or any of its sub-classes.
 
 ```
 ImList<? extends Shape> shapes = ...
@@ -428,8 +412,8 @@ In other words, the following substitutions hold:
 * `ImList<Shape> <: ImList<? extends Shape>`
 * `ImList<Circle> <: ImList<? extends Shape>`.
 
-We sometimes abbreviate `? extends Shape` using the informal notation `+Shape`
-(`+` denotes `Shape` flowing out from say, an `ImList`).
+We sometimes abbreviate `? extends Shape` using the informal notation `+Shape`.
+For example, in `ImList<+Shape>`, the `+` denotes `Shape` data flowing out from the `ImList`.
 
 To summarize, when the variable `shapes` is a *supplier* of data (i.e. data flowing outwards), `shapes` can be assigned to `ImList` of `Shape` or any of its
 sub-class.
@@ -437,7 +421,7 @@ sub-class.
 ## Lower bounded Wildcards and Inward Data Flow
 
 While we consider data flowing out in the previous section, we now
-consider the scenario of data flowing in by using an example from `Comparator`.  
+consider the scenario of data flowing in by using an example from `Comparator`.
 Note that we do not illustrate with `ImList` as data flowing into an `ImList` would involve mutating the list.
 
 Suppose we have the following `AreaComp` implementation of
@@ -451,7 +435,7 @@ class AreaComp implements Comparator<Shape> {
 }
 ```
 
-Now `shapeComp` is declared as some kind of `Comparator` that will be
+Now declare `shapeComp` as some kind of `Comparator` that will be
 used to sort a list of `Shape` objects.
 
 ```
@@ -459,7 +443,7 @@ Comparator<..> shapeComp = new AreaComp();
 new ImList<Shape>(..).sort(shapeComp);
 ```
 
-Clearly, the above is valid since we can sort a list of shapes based
+Clearly, the above assignment is valid since we can sort a list of shapes based
 on the area of the shape.
 Consider another `Comparator<Object>` that compares the length of the
 string representations of the objects.
@@ -473,21 +457,21 @@ class StringLenComp implements Comparator<Object> {
 ```
 
 ```
-Comparator<..> shapeComp = new StringLenComp;
+Comparator<..> shapeComp = new StringLenComp();
 new ImList<Shape>(..).sort(shapeComp);
 ```
 
-Sorting is also valid since we can sort shapes based on the lengths
-from calling the `toString` method.
+Sorting is also valid since we can sort shapes based on the lengths of
+their `String` representations.
 
-Notice that data has to flow into `shapeComp` in order for the
-`compare` method to determine the integer value to be returned?
-We say that `shapeComp` is a consumer of data.
+Now do you see that data has to flow into `shapeComp` in order for the
+`compare` method to return the appropriate integer value?
+Here we say that `shapeComp` is a consumer of data.
 
-If we have a `Comparator<Circle>` that compares say, the radii of
-circles`, then using it to sort `ImList<Shape>` is invalid since there is no guarantee that only circles are contained in the list.
+In contrast, if we have a `Comparator<Circle>` that compares say, the radii of
+circles, then using it to sort `ImList<Shape>` is invalid since there is no guarantee that only circles are contained in the list.
 
-To support substitutions that the allow the flow of data into `shapeComp`, we declare `shapeComp` to support any type of `Shape` and its super-classes:
+To support substitutions that allow the flow of data into `shapeComp`, we declare `shapeComp` to be a `Comparator` of `Shape` or any of its super-classes.
 
 ```
 Comparator<? super Shape> shapeComp = ...;
@@ -502,12 +486,11 @@ Comparator<Object> <: Comparator<? super Shape>.
 ```
 
 We sometimes abbreviate `? super Shape` using the informal notation `-Shape`.
-(`-` denotes `Shape` flowing into say, the `Comparator`).
+As an example, in `Comparator<-Shape>`, the `-` denotes `Shape` data flowing into the `Comparator`.
 
 ## Considering Data Flow in `ImList`
 
-We are now ready to include the `addAll` and `sort` methods in `ImList`.
-We now focus on how data flows in these two methods.
+We are now ready to include the `addAll` and `sort` methods in `ImList` by focusing the flow of data in these two methods.
 
 ```Java
 class ImList<E> {
@@ -529,7 +512,7 @@ class ImList<E> {
 }
 ```
 
-The `addAll` method in generic class ImList<E> entails that the `list`
+The `addAll` method in generic class ImList<E> requires that the `list`
 method parameter be a supplier of data, i.e. data flows out of
 `list`.  This suggests that the `addAll` method should be declared as
 
@@ -539,12 +522,16 @@ ImList<E> addAll(ImList<? extends E> list) {
 }
 ```
 
-The astute reader will also see that the `of` method as well as constructor in
-generic class `ImList<E>` that takes `ImList<E>` as argument, should also
-support any subclass of E to be passed into the method. Hence the parameter type should more generally be declared as `ImList<? extends E> list`.
+The above makes the following a valid statement:
 
-In contrast, the `sort` method in generic class `ImList<E>` entails
-that the `cmp` method parameter be a consumer of data, i.e. data flows into
+```
+new ImList<Shape>().addAll(new ImList<Circle>().add(new Circle(1.0)))
+```
+
+The astute reader should also appreciate that the `of` method (and the constructor in generic class `ImList<E>`) that takes `ImList<E>` as argument, should also support any subclass of `E` to be passed into the method. Hence the parameter type should more generally be declared as `ImList<? extends E> list`.
+
+In contrast, the `sort` method in generic class `ImList<E>` requires
+that the `cmp` method parameter be a consumer of data, i.e. data flowing into
 `cmp`.  This suggests that the `sort` method should be declared as
 
 ```Java
@@ -552,16 +539,21 @@ ImList<E> sort(Comparator<? super E> cmp) {
     ...
 }
 ```
+The above makes the following a valid statement:
+
+```
+new ImList<Shape>(..).sort(new StringLenComp())
+```
 
 There is a useful acronym PECS (stands for *Producer Extends, Consumer Super*)
 that one can generally rely on when determining whether the parameter of a method should be wildcard bounded with `? extends` (or `? super`) depending on whether it is a producer (or consumer) of data.
 
 ## Sub-Typing in Generics
 
-Now let's formally defined sub-typing for generics.
-In the following, we assume that `S <: T`.
+Now let's formally define sub-typing for generics.
+In the following, we shall assume that `S <: T`.
 
-###Invariant sub-typing
+### Invariant sub-typing
 
 Java generics uses invariant sub-typing.
 
@@ -577,17 +569,17 @@ where `E1 = E2` is the invariant sub-typing, `S <: T` is the class sub-typing.
 
 Using `ArrayList` as an example, it is evident that one can read an element
 from the list using `get`, and insert an element into the list using `add`.
-So `ArrayList` should support both inward and outward data flow, and hence
-`E1 = E2`.  Likewise, since `ArrayList <: List`, `ArrayList<E1> <:
-List<E2>` only if `E1 = E2`.
+To faciliate both `add` or `get` operations, `ArrayList` should support both inward and outward data flow, and hence `E1 = E2`.  
+
+Likewise, since `ArrayList <: List`, `ArrayList<E1> <: List<E2>` only if `E1 = E2`.
 
 ### Covariant sub-typing
 
-Assume the following method 
+Assume that the following `foo` method is defined with `E1 <: E2`.
 
 ```
 ... foo(T<? extends E2> t) {
-    // data flowing out of t
+    // E2 data flowing out of t
 
 ```
 then the following statements are valid
@@ -611,11 +603,11 @@ If a method takes as parameter `ArrayList<? extends E2> list` (or `List<? extend
 
 ### Contravariant sub-typing
 
-Assume the following bar method with `E2 <: E1`
+Assume that the following `bar` method is defined with `E2 <: E1`
 
 ```
-... bar(T<? super E1> t) {
-    // data flowing into t
+... bar(T<? super E2> t) {
+    // E2 data flowing into t
 
 ```
 then the following statements are valid
@@ -633,9 +625,10 @@ E2 <: E1; S <: T
 S<E1> <: T<-E2>
 
 ```
+
 where `E2 <: E1` is the contravariant sub-typing, `S <: T` is class sub-typing.
 
-If a method takes as parameter `ArrayList<? super E1> list` (or `List<? super E1> list`) and `list` is a consumer of data in the method, then we can call the method by passing in an object of type `ArrayList<E2>`.
+If a method takes as parameter `ArrayList<? super E2> list` (or `List<? super E2> list`) and `list` is a consumer of data in the method, then we can call the method by passing in an object of type `ArrayList<E1>`.
 
 ## More Examples
 
