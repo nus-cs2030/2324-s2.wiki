@@ -717,7 +717,7 @@ B <: A; S <: T
 type(S.method()) <: type(T.method())
 ```
 
-where `type(S.method())` is the return type of `method() in class S`
+where `type(S.method())` is the return type of `method()` in class `S`
 
 
 > *Q*:
