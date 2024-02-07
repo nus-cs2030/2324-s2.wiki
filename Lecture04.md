@@ -682,39 +682,41 @@ a function `Function<Object, Circle>` and it will still work since
 
 ### Method overriding
 
-Method overriding is an interesting example where covariance sub-typing is apparent.
+Method overriding is an interesting example where covariant sub-typing is apparent.
 Suppose we have the following two classes `S` and `T`.
 
 ```Java
 class T {
-    E2 method() {
+    A method() {
         ...
     }
 }
 
 class S extends T {
-    E1 method() {
+    B method() {
         ...
     }
 }
 ```
 
 You have seen that `method` in class `S` overrides `method` in class `T` as
-long as `E1 <: E2`.  Indeed, the return type in Java overriding methods employs covariant sub-typing.  As an example, given the `foo` method below:
+long as `B <: A`.  Indeed, the return type in Java overriding methods employs covariant sub-typing.  As an example, given the `foo` method below:
 
 ```
 foo(T t) {
-    E2 e2 = t.method();
+    A a = t.method();
 }
 ```
 
 When we can call foo(new S()), the program still works.
 
 ```
-E1 <: E2; S <: T
+             S <: T
 ----------------------------
-foo(S) => E1 <: foo(T) => E2
+type(S.method) <: type(T.method)
 ```
+
+where `type(foo(S))` is the return type of `foo(S)`
 
 <!--
 However, is argument passing contravariant?
