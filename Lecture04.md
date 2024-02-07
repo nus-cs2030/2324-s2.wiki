@@ -693,6 +693,7 @@ class T {
 }
 
 class S extends T {
+    @Override
     B method() {
         ...
     }
@@ -703,7 +704,7 @@ You have seen that `method` in class `S` overrides `method` in class `T` as
 long as `B <: A`.  Indeed, the return type in Java overriding methods employs covariant sub-typing.  As an example, given the `foo` method below:
 
 ```
-foo(T t) {
+void foo(T t) {
     A a = t.method();
 }
 ```
@@ -711,12 +712,51 @@ foo(T t) {
 When we can call foo(new S()), the program still works.
 
 ```
-             S <: T
-----------------------------
+B <: A; S <: T
+------------------------------------
 type(S.method()) <: type(T.method())
 ```
 
 where `type(S.method())` is the return type of `method() in class S`
+
+
+> *Q*:
+> Do you expect contravariance on parameters of overriding methods?
+>
+> ```Java
+> class T {
+>     void method(B b) {
+>         ...
+>     }
+> }
+> 
+> class S extends T {
+>     @Override
+>     void method(A a) {
+>         ...
+>     }
+> }
+> ```
+>
+> Given the following `foo` method with `B <: A`,
+> 
+> ```
+> void foo(T t) {
+>     t.method(new B());
+> }
+> ```
+>
+> can we call `foo(new S())` with an overriding `method` that takes
+> in parameter of type `A`?
+>
+<!--
+> B <: A; S <: T
+> --------------------------------------
+> type(S.method(A)) <: type(T.method(B))
+-->
+
+
+
 
 <!--
 However, is argument passing contravariant?
