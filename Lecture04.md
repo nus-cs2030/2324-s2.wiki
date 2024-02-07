@@ -713,10 +713,10 @@ When we can call foo(new S()), the program still works.
 ```
              S <: T
 ----------------------------
-type(S.method) <: type(T.method)
+type(S.method()) <: type(T.method())
 ```
 
-where `type(foo(S))` is the return type of `foo(S)`
+where `type(S.method())` is the return type of `method() in class S`
 
 <!--
 However, is argument passing contravariant?
