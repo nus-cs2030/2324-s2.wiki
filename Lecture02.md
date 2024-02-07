@@ -33,8 +33,11 @@ implementer and client is replaced by two dependencies:
 
 We call the above *programming to an interface, not an implementer*.
 
-> *Q1*:
-> Do we need to establish an interface for every direct dependency from client to implementer?
+But should we establish an interface for every direct dependency from client to implementer?
+Some methods are only specific to certain implementer classes, so it is unnecessary to establish an interface for every single method. 
+However, in the case where there are likely to be multiple implementations of a particular functionality, the contract specification of an interface is especially useful in ensuring consistencies through the establishment of the is-a relationship.
+It also ensures that the various client classes do not break by replacing the single direct dependency with having both client and implementer depend on the interface instead (by 'programming to the interface').
+*[credit: AvaZard]*
 
 The following example shows the dependency from the implementer
 `Circle` to the interface `Shape`.
@@ -121,7 +124,7 @@ Moreover, in order to pass different shapes to the `findVolume` method, we will 
 
 A class can implement methods specified by multiple interfaces.
 The example that we used in class was to have `Circle` implement both
-the `Shape` interface, as well as the `Moveable` interface given below:
+the `Shape` interface, as well as the `Movable` interface given below:
 
 ```Java
 interface Movable {
@@ -133,12 +136,54 @@ This allows us to not only retain the `findVolume` method as a client that
 takes in a `Shape`, but also include another method `move` that
 takes in a `Movable`.
 Hence, a `Circle` object can be passed to both the `findVolume`
-method (as a `Shape`), as well as the `move` method (as a Moveable).
+method (as a `Shape`), as well as the `move` method (as a Movable).
 
+```Java
+class Circle {
+    private final Point centre;
+    private final double radius;
+    ...
+
+    public double getArea() {
+        return Math.PI * radius * radius;
+    }
+
+    public Circle moveBy(double dx, double dy) {
+        return new Circle(this.centre.moveBy(dx, dy), this.radius);
+    }
+    ...
+}
+```
+
+Note that `moveBy` in the `Circle` class returns `Circle` and not `Movable` (as specified in the `Movable` interface).  Since `Circle` class is compilable, we are assured that the `moveBy` method has been defined according to
+the contract.
+Consider the following client method `foo`:
+
+```Java
+void foo(Movable movable) {
+    Movable newMovable = movable.moveBy(1.0, 1.0);
+}
+```
+
+The above would work when we call the method `foo(new Circle(new Point(0.0, 0.0), 1.0)`.  This is because `moveable.moveBy` will activate the `moveBy` method in `Circle` which returns another `Circle`.
+And since `Circle` is a `Movable`, the assignment to `newMovable` can proceed without error.
+
+Then, why don't we define the `moveBy` method in `Circle` to return `Movable` instead?  Although this is possible, consider what happens to the following?
+
+```Java
+Circle newCircle = new Circle(new Point(0.0, 0.0), 1.0).moveBy(1.0, 1.0)
+```
+
+The above assignment cannot compile, since the LHS expression will evaluate to a `Movable` type, and `Movable` is not `Circle!
+We desire that the above statement works, because a circle should be able to be moved around and still be a circle!
+
+
+<!--
 > *Q2*:
 > The `moveBy` method specified in `Movable` returns `Movable`, but the
 > `moveBy` method defined in `Circle` returns a `Circle`.
 > Is `Circle` abiding by the method specification of `Movable`?
+-->
 
 Although it seems overkill to have two different method
 specifications defined in two separate interfaces, and suggests that one
@@ -159,9 +204,19 @@ Having `Point` define the `getArea` method would unnecessary force
 the class to provide a method definition that none of its other
 clients will ever need.
 
+There is an OOP design principle called *Interface Segregation Principle* (one of the five *SOLID* principles).
+This principle states that "no code should be forced to depend on methods it does not use", thus a class should not be forced to implement methods it doesn't need. 
+In our example, having separate interfaces (`Shape` and `Movable`) allows for flexibility in implementation. This adheres to the ISP because classes like Point can choose to implement only the methods that they need without being burdened by unnecessary ones.
+
+For the example of the `MovableShape` interface that combines both `getArea` and `moveBy` methods, it violates ISP when there are classes (eg. Point) that only need one of the methods. 
+By keeping interfaces separate, we allow classes to adhere to the principle, implementing only what they need and avoiding unnecessary dependencies on methods that are irrelevant to their function.
+*[credit: HoSCD]*
+
+<!--
 > *Q3*:
 > There is a design principle called *Interface Segregation Principle* (one of the five *SOLID* principles).
 > How does ISP relate to our discussion above?
+-->
 
 
 ## Interfaces in the Java API
