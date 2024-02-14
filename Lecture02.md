@@ -309,7 +309,7 @@ one
 two
 ```
 
-Lastly, it has to be noted that `iter.next()` has side-effects.  
+Lastly, it has to be noted that `iter.next()` has side-effects.
 This is apparent since each call to `iter.next()` will change
 the state of `iter` to "refer" to the subsequent element.
 Hence, the enhanced-`for` loop has side-effects too as the state of
