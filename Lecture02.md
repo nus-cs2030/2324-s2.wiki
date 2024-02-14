@@ -299,8 +299,27 @@ two
 Admittedly, the above looks tedious, especially when an enhanced-`for` loop can be used instead.
 
 ```
-jshell> for (String s : new ImList<String>().add("one").add("two")) {
+jshell> ImList<String> strings = new ImList<String>().add("one").add("two"))
+$.. ==> [one, two]
+
+jshell> for (String s : strings) {
    ...>     System.out.println(s);
+   ...> }
+one
+two
+```
+
+Lastly, it has to be noted that `iter.next()` has side-effects.  
+This is apparent since each call to `iter.next()` will change
+the state of `iter` to "refer" to the subsequent element.
+Hence, the enhanced-`for` loop has side-effects too as the state of
+the looping variable (e.g. `s` in the above) changes as looping
+progresses.
+That being said, one can always turn to iterating the list via by looping the index instead.
+
+```
+jshell> for (int i = 0; i < strings.size(); i = i + 1) {
+   ...>     System.out.println(strings.get(i));
    ...> }
 one
 two
