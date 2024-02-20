@@ -5,7 +5,7 @@
     * [Lecture 2: Interface/Polymorphism ][lecture02]
     * [Lecture 3: Inheritance/Substitutability][lecture03]
     * [Lecture 4: Java Generics][lecture04]
-    * [Lecture 4: Against `null`][lecture05]
+    * [Lecture 5: Against `null`][lecture05]
 * Setting Up
     * [Setup Unix and Java][unix]
     * [Setup vim and checkstyle][checkstyle]
