@@ -203,7 +203,7 @@ $.. ==> Optional.empty
 
 jshell> createUnitCircle(new Point(1.0, 0.0), new Point(1.0, 0.0)).
    ...> filter(pred)
-$.. ==> Optional.empty()
+$.. ==> Optional.empty
 ```
 
 Notice that onus on checking the presence or absence of a circle no longer lies with the client, but on `Optional` instead.  In other words, `Optional` *handles missing values for the client*.
