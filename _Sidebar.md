@@ -9,6 +9,8 @@
 * Setting Up
     * [Setup Unix and Java][unix]
     * [Setup vim and checkstyle][checkstyle]
+* Memes and Humour
+    * [Everything vim][humour-vim]
 * [About][home]
 
 [lecture01]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture01
@@ -19,4 +21,4 @@
 [home]: https://github.com/nus-cs2030/2324-s2/wiki/Home
 [unix]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-up-Unix-for-Java-Development
 [checkstyle]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-Up-CheckStyle
-
+[humour-vim]: https://github.com/nus-cs2030/2324-s2/wiki/Humour-vim
