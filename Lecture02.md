@@ -37,7 +37,7 @@ But should we establish an interface for every direct dependency from client to 
 Some methods are only specific to certain implementer classes, so it is unnecessary to establish an interface for every single method. 
 However, in the case where there are likely to be multiple implementations of a particular functionality, the contract specification of an interface is especially useful in ensuring consistencies through the establishment of the is-a relationship.
 It also ensures that the various client classes do not break by replacing the single direct dependency with having both client and implementer depend on the interface instead (by 'programming to the interface').
-*[credit: AvaZard]*
+*[credit: @AvaZard]*
 
 The following example shows the dependency from the implementer
 `Circle` to the interface `Shape`.
@@ -210,7 +210,7 @@ In our example, having separate interfaces (`Shape` and `Movable`) allows for fl
 
 For the example of the `MovableShape` interface that combines both `getArea` and `moveBy` methods, it violates ISP when there are classes (eg. Point) that only need one of the methods. 
 By keeping interfaces separate, we allow classes to adhere to the principle, implementing only what they need and avoiding unnecessary dependencies on methods that are irrelevant to their function.
-*[credit: HoSCD]*
+*[credit: @HoSCD]*
 
 <!--
 > *Q3*:
@@ -386,8 +386,49 @@ implementations to allow a list to be sorted based on different orderings.
 Indeed, there is such a `sort` method specified in `List`, and also defined
 in `ImList`.
 
+Finally, there is another comparison mechanism provided in Java
+API.
+An example of this is shown in the body of the `compare` method of the `LexiComp` class.
+The `compareTo` method of the String class compares two strings lexicographically as documented in the [Java API](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html#compareTo(java.lang.String)).
+Note under the "Specified by" section, that `compareTo` is specified
+in the `Comparable<String>` interface.
+Clicking on `Comparable` will bring you to its documentation, and
+under "Abstract Methods" you see the specification:
+
+```
+int compareTo(T o)
+```
+
+`Comparable` is a generic interface, i.e. we can define an
+implementation of a `Comparable` over any type.  This allows `String` class to implement `Comparable<String>`, `Integer` class to implement `Comparable<Integer>`, etc. 
+In the case of `String`, the `compareTo` method is defined to take in
+one other `String` and return the integer result of the comparison
+between the `String` object from which `compareTo` is called from, and the
+argument `String`.  
+
+Unlike `Comparator` where we can define different `Comparator<String>` implementations to compare two strings in different ways, we cannot define multiple `compareTo` methods in the `String` class.
+The `compareTo` method must define the *natural ordering* of `String` objects.  Likewise, there is a natural ordering over `Integers` defined by its `compareTo` method.
+
+```
+jshell> "abc".compareTo("XYZ") // lexicographical order over strings; "XYZ" before "abc"
+$.. ==> 9
+
+jshell> new Integer(1).compareTo(2) // ascending order over integers; 1 before 2
+$.. ==> -1
+```
+
+It is worth noting that there is also a `compareToIgnoreCase` method in the `String` class, which compares two strings lexicographically, ignoring case differences.  This method is not specified by any interface.
+
+*[credit: @jopwm, @ZHD1987E, @samuelneo]*
+
+
+
+
+
+
+<!--
 > *Q4*:
 > Note the use of `compareTo` in the `compare` method of the
 > `LexiComp` class.  By referring to the `String` class in the Java API,
 > what can you find out about the `compareTo` method?
-
+-->
