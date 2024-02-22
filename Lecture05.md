@@ -199,7 +199,7 @@ $.. ==> Optional[circle of radius 1.0 centred at point (0.000, 0.000)]
 
 jshell> createUnitCircle(new Point(-1.0, 10.0), new Point(1.0, 10.0)).
    ...> filter(pred)
-$.. ==> Optional.empty()
+$.. ==> Optional.empty
 
 jshell> createUnitCircle(new Point(1.0, 0.0), new Point(1.0, 0.0)).
    ...> filter(pred)
