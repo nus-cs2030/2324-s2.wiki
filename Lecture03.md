@@ -72,7 +72,7 @@ As such, we make use of inheritance.
 class FilledCircle extends Circle {
     private final Color color;
 
-    FilledCircle(Color color) {
+    FilledCircle(double radius, Color color) {
         super(radius);
         this.color = color;
     }
@@ -108,10 +108,52 @@ class using `new FilledCircle(1.0, Color.BLUE).getArea()`
 
 A caveat is that a child class can only extend from **one** parent.
 In Java, multiple inheritance is **not** allowed.
+Why is that so?
 
+The main reason why Java does not allow multiple inheritance is to avoid the *diamond inheritance problem* which is a common issue in languages that support multiple inheritance. 
+This happens when a class inherits from two classes with a common ancestor. If both parent classes have methods with the same name, it is difficult to determine which method the derived class should inherit.
+
+As an example:
+
+```Java
+class A {
+    void printClass() {
+        System.out.println("Class A");
+    }
+}
+
+class B extends A {
+    void printClass() {
+        System.out.println("Class B");
+    }
+}
+
+class C extends A {
+    void printClass() {
+        System.out.println("Class C");
+    }
+}
+
+class D extends B, C { 
+}
+```
+
+If class `D` was allowed to inherit from both class `B` and class `C`, and both class `B` and class `C` overrides the `printClass` method from class `A`, it would cause ambiguity to arise for class `D`. 
+In order to determine which `printClass` method to use, some
+languages employs a resolution strategy like method resolution order
+(MRO) in Python where the method to be executed is chosen based on the order specified while inheriting the classes.
+Java just avoids this problem entirely be only allowing inheritance
+from a single parent class ("Java loves to avoid its problems"
+*[@EnzioKam]*).
+
+*[credit: @HoSCD, @ZHD1987E, @Shanicey98, @mfchloe, @myathetchai]*
+
+<!--
 > *Q1*:
 > Why does Java *not* allow multiple inheritance?
 > Think of a situation where an ambiguity arises.
+-->
+
 
 ## Method Overriding
 
@@ -229,6 +271,22 @@ Notice here that `fillColor` calls a private constructor of
 `FilledCircle`, passes `this` to the constructor (valid since
 `FilledCircle` is a `Circle`), which in turn calls the protected
 `Circle` constructor to assign the radius.
+
+Although we could have dispensed from having to create additional
+constructors by having `Circle` make the `radius` value available to
+its sub-classes by defining a `getRadius()` method, it is always good
+to begin with a mindset of avoiding getter methods as they reveal implementation details, e.g. how Circle is being implemented via radius. 
+The implementor of Circle may wish to change from radius to diameter as its new implementation of Circle. 
+With abstraction in place via private modifier, such a change can only be conducted entirely within the Circle class since the constructor that takes in the `Circle` is still within the `Circle` class itself. 
+Hence, `FilledCircle` as client of `Circle` is completely unaffected since it is only making use of the service from this second constructor method, and does not have direct access to radius (or diameter) as its implementation detail.
+
+Keep in mind that implementation details of classes are often changed by the developer during maintenance and improvement phases. 
+However, functionality of classes are quite stable, though they may still change from time-to-time depending also on the requirements from clients.
+
+The *Tell-Don't-Ask* principle is thus to help enforce the abstraction wall to isolate client from unnecessary implementation details that may be freely changed by developers from time-to-time without having to inform clients.
+
+*[credit: @chinwn]*
+
 
 > *Q2*:
 > Suppose that we want to duplicate `Circle` and `FilledCircle`
