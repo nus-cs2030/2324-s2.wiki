@@ -216,7 +216,7 @@ We can certainly pass different test functionalities to the `filter` method.  Bu
 One way of writing the implementation of a functional interface is to use an anonymous inner class (or class with no name).
 
 ```
-jshell> Predicate<Circle> pred = new Predicate<Integer>() {
+jshell> Predicate<Circle> pred = new Predicate<Circle>() {
    ...>    public boolean test(Circle c) {
    ...>       return c.contains(new Point(0.5, 0.5));
    ...>    }
