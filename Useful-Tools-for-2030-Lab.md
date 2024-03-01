@@ -5,7 +5,7 @@ e.g. cd "Folder A"
 
 - Navigate out of a folder - cd ..
 
-2. **javac *.java**
+2. javac *.java
 javac *.java is a fast an easy way to compile all your java files, so that you can check for any compilation errors!
 In this case, javac compiles the java files while *.java is a way of telling your compiler "all files in this folder that has java extension".
 
