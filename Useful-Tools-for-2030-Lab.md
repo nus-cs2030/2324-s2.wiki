@@ -24,7 +24,7 @@ I -> insert mode (edit file mode)
 esc -> normal mode (where u write commands to save your file etc)
 v -> visual mode (this is useful for copy pasting.)
 
-Copy pasting
+- Copy pasting
 1. Press v to enter visual mode
 2. Use arrow keys to highlight the parts you want to copy
 3. Press esc to enter normal mode
@@ -32,5 +32,5 @@ Copy pasting
 5. Go to the place u want to paste the text
 6. Press p to paste
 
-Undo - Press u
-Redo - Press Control + r
+- Undo - Press u
+- Redo - Press Control + r
