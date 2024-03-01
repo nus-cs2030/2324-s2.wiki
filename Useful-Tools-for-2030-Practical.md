@@ -1,7 +1,4 @@
 <h1>Summary of commands that we find useful for Practical</h1>
-<br/>
-<br/>
-
 <h2>CLI commands</h2>
 
 1. cd
