@@ -1,29 +1,43 @@
 <h1>Summary of commands that we find useful for Practical</h1>
 <h2>CLI commands</h2>
 
-1. cd
+<h3>1. cd</h3>
 
-- Navigate to a specific folder - cd "[folder_name]" -> in this case, if your folder name has a space, enclose your folder name in a string so that the space is bypassed.
-e.g. cd "Folder A"
+<ul>
+<li> Navigate to a specific folder - cd "[folder_name]" -> in this case, if your folder name has a space, enclose your folder name in a string so that the space is bypassed. <br/> e.g. cd "Folder A" </li>
+<li> Navigate out of a folder - cd .. </li>
+</ul>
 
-- Navigate out of a folder - cd ..
+<h3>2. javac *.java</h3>
+<ul>
+<li> javac *.java is a fast an easy way to compile all your java files in the folder, so that you can check for any compilation errors with ease! </li>
+<li> In this case, javac compiles the java files while *.java is a way of telling your compiler "all files in this folder that has java extension". </li>
+</ul>
 
-2. javac *.java
-- javac *.java is a fast an easy way to compile all your java files, so that you can check for any compilation errors!
-In this case, javac compiles the java files while *.java is a way of telling your compiler "all files in this folder that has java extension".
+<h3>3. upwards and downwards arrow keys</h3>
+<ul>
+<li>helps u to navigate through your command history</li>
+<li>usage of the upwards and downwards arrow keys also work in jshell to navigate through your command history!</li>
+</ul>
 
-3. upwards and downwards arrow keys
-- helps u to navigate through your command history, which will make 4. quite useful in practical
+<h3>4. jshell [list of files in bottom up dependency]</h3>
+<ul>
+<li>e.g. jshell ShareARide.java TakeACab.java JustRide.java Request.java </li>
+<li>In the example above, the command in CLI opens ShareARide, TakeACab, JustRide and Request in jshell, so you do not have to /open each of them one by one</li>
+<li>When doing level by level in practical, use this with the upwards arrow keys (use upwards arrow keys to go to your last used jshell command in CLI and then add the new files you have created accordingly before pressing enter to run) </li>
+</ul>
 
-4. jshell [list of files in bottom up dependency]
-- This is very useful in practical if you are doing level by level.
-- e.g. jshell ShareARide.java TakeACab.java JustRide.java Request.java ........
+<h3> 5. vim [java files] -p </h3>
+<ul>
+<li> e.g. vim X.java Y.java Z.java -p </li>
+<li> this will open up X.java, Y.java and Z.java concurrently. </li>
+<li> Switch tabs using gt in vim's normal mode </li>
+</ul>
 
-5. vim [java files] -p
-- e.g. vim X.java Y.java Z.java -p -> this will open up X.java, Y.java and Z.java concurrently. Switch tabs using gt in normal mode
-
-6. right click on the mouse
-- right click on the mouse can be used to copy and paste commands in the Command Line Interface, which would help when you want to test your code.
+<h3> 6. right click on the mouse </h3>
+<ul>
+<li> right click on the mouse can be used to copy and paste commands in the CLI, which would help when you want to test your code. </li>
+</ul>
 
 <br/>
 <br/>
@@ -31,19 +45,38 @@ In this case, javac compiles the java files while *.java is a way of telling you
 
 <h2>VIM commands</h2>
 
-- I -> insert mode (edit file mode)
-- esc -> normal mode (where u write commands to save your file etc)
-- v -> visual mode (this is useful for copy pasting.)
+<h3> Useful Modes </h3>
+<ul>
+<li> esc -> normal mode (where u write commands to save your file etc) </li>
+<li> I (from normal mode) -> insert mode (edit file mode) </li>
+<li> v (from normal mode) -> visual mode (this is useful for copy pasting.) </li>
+</ul>
 
-- Copy pasting
-1. Press v to enter visual mode
-2. Use arrow keys to highlight the parts you want to copy
-3. Press esc to enter normal mode
-4. Press y to yank
-5. Go to the place u want to paste the text
-6. Press p to paste
+<h3> Useful VIM tools </h3>
+<h4> Copy pasting within vim </h4>
+<ol>
+<li> Press v to enter visual mode </li>
+<li> Use arrow keys to highlight the parts you want to copy </li>
+<li> Press y to yank </li>
+<li> Press esc to enter normal mode </li>
+<li> Go to the place u want to paste the text </li>
+<li> Press p to paste </li>
+</ol>
 
-- Undo - In normal mode, enter :u
-- Redo - Press Control + r
-- Save and exit - In normal mode, enter :wq
-- Exit without saving - In normal mode, enter :q
+<h4> Undo </h4>
+<ol> <li> In normal mode, enter :u </li> </ol>
+
+<h4> Redo </h4>
+<ol> <li> Press Control + r </li> </ol>
+
+<h4> Save and exit </h4>
+<ol> <li> In normal mode, enter :wq </li> </ol>
+
+<h4> Exit without saving </h4>
+<ol> <li> In normal mode, enter :q or :q! </li> </ol>
+
+<h4> Moving forward fast (word by word) </h4>
+<ol> <li> In normal mode, enter e {x} times to move forward by x number of words </li> </ol>
+
+<h4> Moving backwards fast (word by word) </h4>
+<ol> <li> In normal mode, enter b {x} times to move backwards by x number of words </li> </ol>
