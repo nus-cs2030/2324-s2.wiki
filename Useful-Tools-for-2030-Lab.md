@@ -16,3 +16,21 @@ In this case, javac compiles the java files while *.java is a way of telling you
 - This is very useful in practical if you are doing level by level.
 e.g. jshell ShareARide.java TakeACab.java JustRide.java Request.java ........
 
+5. vim [java files] -p
+- e.g. vim X.java Y.java Z.java -p ; this will open up X.java, Y.java and Z.java concurrently. Can navigate the file using gt in escape mode.
+
+6. Vim Commands
+I -> insert mode (edit file mode)
+esc -> normal mode (where u write commands to save your file etc)
+v -> visual mode (this is useful for copy pasting.)
+
+Copy pasting
+1. Press v to enter visual mode
+2. Use arrow keys to highlight the parts you want to copy
+3. Press esc to enter normal mode
+4. Press y to yank
+5. Go to the place u want to paste the text
+6. Press p to paste
+
+Undo - Press u
+Redo - Press Control + r
