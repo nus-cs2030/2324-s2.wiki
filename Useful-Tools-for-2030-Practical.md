@@ -2,7 +2,7 @@
 <br/>
 <br/>
 
-<h2>**CLI commands**</h2>
+<h2>CLI commands</h2>
 
 1. cd
 
@@ -32,7 +32,7 @@ In this case, javac compiles the java files while *.java is a way of telling you
 <br/>
 <br/>
 
-<h2>**VIM commands**</h2>
+<h2>VIM commands</h2>
 
 - I -> insert mode (edit file mode)
 - esc -> normal mode (where u write commands to save your file etc)
