@@ -200,7 +200,7 @@ This will be useful when you select your program for submission to
 
 ## Test Setup Using JShell
 
-In `msys` for Windows, or `Terminal` for MacOS, type `jshell`
+In your Unix environment (`msys` or WSL2) for Windows, or `Terminal` for MacOS, type `jshell`
 at the Unix prompt (denoted as `$` below):
 
 ```
