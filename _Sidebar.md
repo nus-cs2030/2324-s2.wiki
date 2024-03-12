@@ -9,6 +9,7 @@
 * Setting Up
     * [Setup Unix and Java][unix]
     * [Setup vim and checkstyle][checkstyle]
+    * [Tools for practical][practical-tools]
 * Memes and Humour
     * [Everything vim][humour-vim]
 * [About][home]
@@ -22,3 +23,4 @@
 [unix]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-up-Unix-for-Java-Development
 [checkstyle]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-Up-CheckStyle
 [humour-vim]: https://github.com/nus-cs2030/2324-s2/wiki/Humour-vim
+[practical-tools]: https://github.com/nus-cs2030/2324-s2/wiki/Useful-Tools-for-2030-Practical
