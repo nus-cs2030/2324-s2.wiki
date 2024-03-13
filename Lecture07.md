@@ -471,7 +471,7 @@ An anonymous inner class is also a local class, and thus we can define the `map`
 
 ```Java
 <R> Lazy<R>map(Function<? super T, ? extends R> mapper) {
-    Supplier<R> supplier = new Supplier<R> {
+    Supplier<R> supplier = new Supplier<R>() {
         public R get() {
             return mapper.apply(Lazy.this.get());
         }
