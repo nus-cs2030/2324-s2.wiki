@@ -6,6 +6,7 @@
     * [Lecture 3: Inheritance/Substitutability][lecture03]
     * [Lecture 4: Java Generics][lecture04]
     * [Lecture 5: Against `null`][lecture05]
+    * [Lecture 7: Computation context][lecture07]
 * Setting Up
     * [Setup Unix and Java][unix]
     * [Setup vim and checkstyle][checkstyle]
@@ -19,6 +20,7 @@
 [lecture03]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture03
 [lecture04]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture04
 [lecture05]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture05
+[lecture07]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture07
 [home]: https://github.com/nus-cs2030/2324-s2/wiki/Home
 [unix]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-up-Unix-for-Java-Development
 [checkstyle]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-Up-CheckStyle
