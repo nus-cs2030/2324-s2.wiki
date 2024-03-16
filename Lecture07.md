@@ -167,6 +167,21 @@ jshell> Maybe<Number> mn = Maybe.<String>of("abc").flatMap(g)
 mn ==> Maybe[96354]
 ```
 
+In the definition of `flatMap`, you may be tempted to chain the three statements together, as follows:
+
+```Java
+<R> Maybe<R> flatMap(Function<? super T, ? extends Maybe<? extends R>> mapper) {
+    if (this.isEmpty()) {
+        return Maybe.<R>empty();
+    }
+    return Maybe.<R>of(mapper.apply(this.get()).get());
+}
+```
+
+However, this will result in a compilation error.
+
+The key observation to make here is that `get` is a private method defined in `Maybe`, and `mapper.apply(this.get())` returns a value of type `? extends Maybe`. We cannot guarantee being able to call `get` from a subclass of `Maybe`. Hence, the result of `mapper.apply(this.get())` first has to be assigned to a variable of type `Maybe`, which we can guarantee being able to call `get` on.
+
 Some of you may realize that since the mapping function produces a `Maybe`, why
 not just return this instead, rather than taking out the value and re-wrapping it.
 Indeed this can be done, but only if we make use of a stricter output type:
@@ -230,7 +245,7 @@ foo evaluated
 $.. ==> 1
 ```
 
-Notice that both situations result in \verb|foo()| being
+Notice that both situations result in `foo()` being
 evaluated, although the last test case does not really need
 the value.
 Let us now use the `orElseGet` method instead by first wrapping
