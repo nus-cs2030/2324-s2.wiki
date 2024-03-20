@@ -7,6 +7,7 @@
     * [Lecture 4: Java Generics][lecture04]
     * [Lecture 5: Against `null`][lecture05]
     * [Lecture 7: Computation context][lecture07]
+    * [Lecture 8: Java streams][lecture08]
 * Setting Up
     * [Setup Unix and Java][unix]
     * [Setup vim and checkstyle][checkstyle]
@@ -21,6 +22,7 @@
 [lecture04]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture04
 [lecture05]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture05
 [lecture07]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture07
+[lecture08]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture08
 [home]: https://github.com/nus-cs2030/2324-s2/wiki/Home
 [unix]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-up-Unix-for-Java-Development
 [checkstyle]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-Up-CheckStyle
