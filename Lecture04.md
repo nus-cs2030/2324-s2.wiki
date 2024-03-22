@@ -267,11 +267,11 @@ class ImList<E> {
         this.elems = new ArrayList<E>(list);
     }
 
-    <E> ImList<E> of() {
+    static <E> ImList<E> of() {
         return new ImList<E>();
     }
     
-    <E> ImList<E> of(List<E> list) {
+    static <E> ImList<E> of(List<E> list) {
         return new ImList<E>(list);
     }
     ...
