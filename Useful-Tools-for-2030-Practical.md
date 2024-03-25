@@ -45,6 +45,8 @@
 
 <h2>VIM commands</h2>
 
+<ul> Below are some of the useful commands in Vim, but is by no means an exhaustive list. To learn more, you may refer to this [cheatsheet](https://vim.rtorr.com/) or try this guided [tutorial](https://openvim.com/). All the best in your Vim learning journey! </ul>
+
 <h3> Useful Modes </h3>
 <ul>
 <li> esc -> normal mode (where u write commands to save your file etc) </li>
@@ -80,3 +82,31 @@
 
 <h4> Moving backwards fast (word by word) </h4>
 <ol> <li> In normal mode, enter b {x} times to move backwards by x number of words </li> </ol>
+
+<h3> Window Management and Productivity Commands </h3>
+
+<h4> Tabs in vim </h4>
+
+<ul>
+<li> Use :tabnew `filename` </li>
+<li> If `filename` is a file that already exists, Vim will open it in the new tab, otherwise it will create a new file with that filename </li>
+<li> gt or :tabn[ext] - move to the next tab </li>
+<li> gT or :tabp[revious] - move to the previous tab </li>
+<li> :tabc[lose] - close the current tab and all its windows </li>
+<li> :tabo[nly] - close all tabs except for the current one </li>
+<li> :tabdo command - run the command on all tabs (e.g. :tabdo q - closes all opened tabs) </li>
+</ul>
+
+<h4> Split Windows
+
+<ul>
+<li> :sp[lit] file - open a file in a new buffer and split window </li>
+<li> :vs[plit] file - open a file in a new buffer and vertically split window </li>
+<li> :vert[ical] ba[ll] - edit all buffers as vertical windows </li>
+</ul>
+
+<h4> Other commands
+
+<ul>
+<li> :ter[minal] - open a terminal window
+</ul>
