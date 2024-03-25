@@ -88,8 +88,7 @@
 <h4> Tabs in vim </h4>
 
 <ul>
-<li> Use :tabnew `filename` </li>
-<li> If `filename` is a file that already exists, Vim will open it in the new tab, otherwise it will create a new file with that filename </li>
+<li> :tabnew `filename` - open `filename` in new tab if it exists, otherwise creates a buffer for that file (only saved after :w) </li>
 <li> gt or :tabn[ext] - move to the next tab </li>
 <li> gT or :tabp[revious] - move to the previous tab </li>
 <li> :tabc[lose] - close the current tab and all its windows </li>
