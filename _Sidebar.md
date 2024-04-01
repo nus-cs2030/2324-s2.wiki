@@ -9,6 +9,7 @@
     * [Lecture 7: Computation context][lecture07]
     * [Lecture 8: Java streams][lecture08]
     * [Lecture 9: FP concepts][lecture09]
+    * [Lecture 10: Asynchronous Programming][lecture09]
 * Setting Up
     * [Setup Unix and Java][unix]
     * [Setup vim and checkstyle][checkstyle]
@@ -25,6 +26,7 @@
 [lecture07]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture07
 [lecture08]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture08
 [lecture09]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture09
+[lecture10]: https://github.com/nus-cs2030/2324-s2/wiki/Lecture10
 [home]: https://github.com/nus-cs2030/2324-s2/wiki/Home
 [unix]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-up-Unix-for-Java-Development
 [checkstyle]: https://github.com/nus-cs2030/2324-s2/wiki/Setting-Up-CheckStyle
