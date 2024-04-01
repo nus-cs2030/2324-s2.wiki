@@ -9,7 +9,7 @@
     * [Lecture 7: Computation context][lecture07]
     * [Lecture 8: Java streams][lecture08]
     * [Lecture 9: FP concepts][lecture09]
-    * [Lecture 10: Asynchronous Programming][lecture09]
+    * [Lecture 10: Asynchronous Programming][lecture10]
 * Setting Up
     * [Setup Unix and Java][unix]
     * [Setup vim and checkstyle][checkstyle]
