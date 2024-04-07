@@ -414,7 +414,7 @@ jshell> Optional.of(1).flatMap(x -> Optional.of(x)).get()
 $.. ==> 1
 ```
 
-Likewise, although you can get a way with two `join()` method calls,
+Likewise, although you can get away with two `join()` method calls,
 
 ```
 jshell> foo(3).thenApply(x -> bar(x)).join().join()
