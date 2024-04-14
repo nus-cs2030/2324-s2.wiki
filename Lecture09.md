@@ -302,7 +302,7 @@ There are also two laws governing the `map` operation of a functor object `obj`.
 ```
 obj.map(x -> x) <-> obj
 ```
-* Associativity law:
+* Composition law:
 ```
 obj.map(f).map(g) <-> obj.map(g.compose(f)) <-> obj.map(x -> g.apply(f.apply(x)))
 ```
@@ -500,13 +500,18 @@ unit(a).flatMap(x -> f(x)) <-> f(a).flatMap(x -> unit(x)) <-> f(a)
 (obj.flatMap(g)).flatMap(h) <-> obj.flatMap(x -> g.apply(x).flatMap(h))
 ```
 
-The associative law warrants a little explanation.  If we follow the associative law of the functor, we have
+The associative law of Monads warrants a little explanation.  It is similar but not quite
+the same as composition law of the functor, which was:
+
+`(obj.map(g)).map(h) <-> obj.map(h.compose(g)) <-> obj.map(x -> h.apply(g.apply(x)))`
+
+If we try to use this composition law of Functor as our associative law for Monad, we may try to write it as:
 
 `(obj.flatMap(g)).flatMap(h) <-> obj.flatMap(h.compose(g)) <-> obj.flatMap(x -> h.apply(g.apply(x)))`
 
 However, `g.apply(x)` gives a monadic value and hence cannot be passed to `h`, i.e. `h.compose(g)` is invalid.
 Therefore we need to re-express
-`h.apply(g.apply(x))` as `x -> g.apply(x).flatMap(h)`.
+`h.apply(g.apply(x))` as `g.apply(x).flatMap(h)`.
 
 Lastly a word of advice.
 Do be mindful that compilers cannnot check if functor or monad laws
