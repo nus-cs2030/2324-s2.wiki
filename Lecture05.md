@@ -381,7 +381,7 @@ int findCoverage(Optional<Circle> circle, ImList<Point> points) {
         .map(x -> points.stream()
             .filter(y -> x.contains(y))
             .map(y -> 1)
-            .forEach(0, (a,b) -> a + b))
+            .reduce(0, (a,b) -> a + b))
         .orElse(0);
 }
 ```
